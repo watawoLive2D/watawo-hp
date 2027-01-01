@@ -80,8 +80,8 @@
 <article class="price-card"><p class="kicker">ILLUSTRATION</p><h3>全身イラスト</h3><div class="price-row"><span>リテイクなし・おまかせ</span><strong>¥15,000</strong></div><div class="price-row"><span>リテイクあり</span><strong>¥20,000</strong></div><a class="btn secondary" href="#contact">イラストを相談</a></article>
 </div>
 <div class="detail-panel"><details open><summary>基本料金に含まれる動作・内容</summary><ul><li>目の開閉</li><li>笑顔の目・ジト目</li><li>目玉の上下左右</li><li>眉の上下</li><li>瞳・瞳ハイライトの揺れ</li><li>口の開閉／あいうえお・んの動き</li><li>呼吸</li><li>体・髪・胸の揺れ（縦揺れ時にふわっとなる動き込み）</li><li>服・装飾品の揺れ</li><li>照れ・青ざめ</li><li>顔の上下左右（XYZ軸）</li><li>体の上下左右（XYZ軸）</li></ul><p>※デザインや衣装の複雑さ、追加仕様によって別途お見積もりとなる場合があります。</p></details>
-<details><summary>追加オプション料金一覧（13項目）</summary><div class="option-list">
-<div class="option-row"><span>追加表情差分（切り替えのみ）</span><strong>¥2,000</strong></div><div class="option-row"><span>追加表情差分（アニメーション）</span><strong>¥3,000</strong></div><div class="option-row"><span>ケモミミ・しっぽ</span><strong>¥20,000</strong></div><div class="option-row"><span>口のX</span><strong>¥2,500</strong></div><div class="option-row"><span>ほっぺぷく</span><strong>¥2,500</strong></div><div class="option-row"><span>もぐもぐ</span><strong>¥2,500</strong></div><div class="option-row"><span>アヒル口</span><strong>¥2,500</strong></div><div class="option-row"><span>舌出し</span><strong>¥8,000</strong></div><div class="option-row"><span>ガチ恋距離</span><strong>¥30,000</strong></div><div class="option-row"><span>マイクロリップシンク用設定</span><strong>¥10,000</strong></div><div class="option-row"><span>髪型差分</span><strong>¥15,000〜</strong></div><div class="option-row"><span>腕差分</span><strong>¥15,000〜</strong></div><div class="option-row"><span>上着や衣装の着脱</span><strong>¥10,000〜</strong></div>
+<details><summary>追加オプション料金一覧（17項目）</summary><div class="option-list">
+<div class="option-row"><span>追加表情差分（切り替えのみ）</span><strong>¥2,000</strong></div><div class="option-row"><span>追加表情差分（アニメーション）</span><strong>¥3,000</strong></div><div class="option-row"><span>ケモミミ</span><strong>¥10,000〜</strong></div><div class="option-row"><span>しっぽ</span><strong>¥10,000〜</strong></div><div class="option-row"><span>ヘイローや王冠、アイマスクなど</span><strong>¥15,000〜</strong></div><div class="option-row"><span>口のX</span><strong>¥2,500</strong></div><div class="option-row"><span>ほっぺぷく</span><strong>¥2,500</strong></div><div class="option-row"><span>もぐもぐ</span><strong>¥2,500</strong></div><div class="option-row"><span>アヒル口</span><strong>¥2,500</strong></div><div class="option-row"><span>舌出し</span><strong>¥8,000</strong></div><div class="option-row"><span>ガチ恋距離</span><strong>¥30,000</strong></div><div class="option-row"><span>マイクロリップシンク</span><strong>¥10,000〜</strong></div><div class="option-row"><span>髪型差分</span><strong>¥15,000〜</strong></div><div class="option-row"><span>腕差分</span><strong>¥15,000〜</strong></div><div class="option-row"><span>上着や衣装の着脱</span><strong>¥10,000〜</strong></div><div class="option-row"><span>眼鏡</span><strong>¥10,000〜</strong></div><div class="option-row"><span>フリルや装飾が多い</span><strong>¥15,000〜</strong></div>
 </div></details></div>
 <div class="payment"><div><strong>最大10回まで分割払い可能</strong><small>利息や特別な手数料はかかりません。</small></div><p>着手時期は制作スケジュールにより変動いたします。分割回数についてはご希望に添えない場合がございます。納品は、ご依頼料金の全額お支払い確認後となります。</p></div>
 <div id="estimate" class="estimate">
@@ -150,19 +150,88 @@ const estimatePlans = {
  'illust-revise':{label:'全身イラスト（リテイクあり）',price:20000,options:false,installments:false,min:false}
 };
 const estimateOptions=[
- {label:'追加表情差分（切り替えのみ）',price:2000,count:true},
- {label:'追加表情差分（アニメーション）',price:3000,count:true},
- {label:'ケモミミ・しっぽ',price:20000},
- {label:'口のX',price:2500},
- {label:'ほっぺぷく',price:2500},
- {label:'もぐもぐ',price:2500},
- {label:'アヒル口',price:2500},
- {label:'舌出し',price:8000},
- {label:'ガチ恋距離',price:30000},
- {label:'マイクロリップシンク用設定',price:10000},
- {label:'髪型差分',price:15000,count:true,min:true},
- {label:'腕差分',price:15000,count:true,min:true},
- {label:'上着や衣装の着脱',price:10000,count:true,min:true}
+  {
+    "label": "追加表情差分（切り替えのみ）",
+    "price": 2000,
+    "count": true
+  },
+  {
+    "label": "追加表情差分（アニメーション）",
+    "price": 3000,
+    "count": true
+  },
+  {
+    "label": "ケモミミ",
+    "price": 10000,
+    "min": true
+  },
+  {
+    "label": "しっぽ",
+    "price": 10000,
+    "min": true
+  },
+  {
+    "label": "ヘイローや王冠、アイマスクなど",
+    "price": 15000,
+    "min": true
+  },
+  {
+    "label": "口のX",
+    "price": 2500
+  },
+  {
+    "label": "ほっぺぷく",
+    "price": 2500
+  },
+  {
+    "label": "もぐもぐ",
+    "price": 2500
+  },
+  {
+    "label": "アヒル口",
+    "price": 2500
+  },
+  {
+    "label": "舌出し",
+    "price": 8000
+  },
+  {
+    "label": "ガチ恋距離",
+    "price": 30000
+  },
+  {
+    "label": "マイクロリップシンク",
+    "price": 10000,
+    "min": true
+  },
+  {
+    "label": "髪型差分",
+    "price": 15000,
+    "count": true,
+    "min": true
+  },
+  {
+    "label": "腕差分",
+    "price": 15000,
+    "count": true,
+    "min": true
+  },
+  {
+    "label": "上着や衣装の着脱",
+    "price": 10000,
+    "count": true,
+    "min": true
+  },
+  {
+    "label": "眼鏡",
+    "price": 10000,
+    "min": true
+  },
+  {
+    "label": "フリルや装飾が多い",
+    "price": 15000,
+    "min": true
+  }
 ];
 const estimateCurrency = value => '¥'+Number(value).toLocaleString('ja-JP');
 function calculateEstimate(planKey, counts, requestedInstallments) {
