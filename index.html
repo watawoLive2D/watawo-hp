@@ -55,6 +55,8 @@
 /* 受付状況の日付のみ、元の書体で藍色のアウトライン文字にする */
 .booking-date strong,.schedule-date strong{color:#233d69}
 @supports (-webkit-text-stroke:1px #233d69){.booking-date strong,.schedule-date strong{color:transparent;-webkit-text-stroke:2px #233d69}@media(max-width:700px){.booking-date strong,.schedule-date strong{-webkit-text-stroke:1.4px #233d69}}}
+
+.booking-head{align-items:center}.booking-head-actions{display:flex;align-items:center;justify-content:flex-end;gap:12px;flex-wrap:wrap}.booking-head .booking-estimate{background:var(--ink);color:#fff;text-decoration:none;font-size:.9rem;font-weight:800;white-space:nowrap;padding:10px 18px;border-radius:6px}.booking-head .booking-detail{white-space:nowrap}@media(max-width:700px){.booking-head{align-items:start}.booking-head-actions{flex-direction:column;align-items:end;gap:6px}.booking-head .booking-estimate{font-size:.85rem;min-height:42px;padding:8px 12px}.booking-head .booking-detail{font-size:.73rem}}
 </style>
 </head>
 <body id="home">
@@ -84,7 +86,7 @@
 </div>
 </section>
 <section class="booking-summary" aria-labelledby="booking-heading">
-<div class="booking-head"><div><p class="kicker">2027年 着手時期</p><h2 id="booking-heading">受付状況</h2></div><a href="#status">詳しいスケジュールを確認</a></div>
+<div class="booking-head"><div><p class="kicker">2027年 着手時期</p><h2 id="booking-heading">受付状況</h2></div><div class="booking-head-actions"><a href="#estimate" class="btn primary booking-estimate">簡易見積もりをする</a><a href="#status" class="booking-detail">詳しいスケジュールを確認</a></div></div>
 <div class="booking-grid">
 <article class="booking-card"><h3>VTuberモデル一括制作</h3><div class="booking-date"><strong>9月〜</strong><span>着手</span></div><span class="booking-open">募集中</span></article>
 <article class="booking-card"><h3>パーツ分けイラストのみ</h3><div class="booking-date"><strong>4月</strong><span>着手</span></div><span class="booking-open">募集中</span></article>
