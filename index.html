@@ -47,6 +47,8 @@
 
 
 .notice-schedule{gap:14px}.notice-dates{display:flex;align-items:center;gap:12px 22px;flex-wrap:wrap;flex:1}.notice-dates span{font-size:.88rem;color:var(--muted);font-weight:700;white-space:nowrap}.notice-dates strong{color:var(--ink);margin-left:3px;font-size:1rem}.schedule-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.schedule-plan{display:flex;flex-direction:column;align-items:start;background:#fff;border:1px solid var(--line);border-top:4px solid var(--blue);border-radius:9px;padding:26px}.schedule-plan h3{font-size:1.15rem;line-height:1.45;min-height:3.34rem;margin-bottom:16px}.schedule-date{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;line-height:1.2;margin-bottom:14px}.schedule-date strong{font-size:clamp(2.8rem,5vw,4.75rem);letter-spacing:-.08em}.schedule-date span{font-weight:800;color:var(--muted);font-size:.93rem}.schedule-open{background:#e2f4ec;color:var(--green);border:1px solid #b5dccc;padding:4px 12px;border-radius:4px;font-weight:800;font-size:.85rem;margin-bottom:20px}.schedule-plan .btn{margin-top:auto}.schedule-footnote{color:var(--muted);font-size:.9rem;margin-top:20px}.notice-dates{min-width:0}@media(max-width:850px){.schedule-cards{grid-template-columns:1fr}.schedule-plan{padding:20px}.schedule-plan h3{min-height:0;margin-bottom:10px}.schedule-date{margin-bottom:10px}.schedule-open{margin-bottom:14px}.notice-dates{gap:6px 12px}.notice-dates span{font-size:.8rem}.notice-schedule{align-items:start}}@media(max-width:480px){.notice-schedule .notice-dates{flex-basis:100%;order:2}.notice-schedule a{order:1;font-size:.8rem}.notice-schedule .notice-dates span{white-space:normal}}
+
+.hero .news{padding:25px 4px 18px;display:grid;grid-template-columns:160px minmax(0,1fr);gap:22px;align-items:start;border-bottom:1px solid var(--line)}.news-heading h2{font-size:1.35rem;letter-spacing:-.04em;line-height:1.5;margin:1px 0 0}.news-main{min-width:0}.news-list{padding:0;margin:0;list-style:none}.news-list li{display:grid;grid-template-columns:105px minmax(0,1fr);column-gap:14px;align-items:baseline;border-bottom:1px solid var(--line);padding:10px 0}.news-list li:first-child{padding-top:0}.news-list li:last-child{border-bottom:0}.news-list li[hidden],.news-toggle[hidden]{display:none!important}.news-list time{color:var(--muted);font-size:.84rem;white-space:nowrap;font-variant-numeric:tabular-nums}.news-list a{font-weight:700;font-size:.91rem;line-height:1.6}.news-list a:hover{text-decoration:underline;text-underline-offset:3px}.news-toggle{margin-top:10px;background:transparent;border:0;padding:4px 0;text-decoration:underline;text-underline-offset:4px;cursor:pointer;font-size:.85rem;font-weight:800;color:var(--ink)}@media(max-width:700px){.hero .news{grid-template-columns:1fr;gap:10px;padding:22px 0 14px}.news-list li{grid-template-columns:91px minmax(0,1fr);column-gap:8px;padding:9px 0}.news-list time{font-size:.78rem}.news-list a{font-size:.85rem}}
 </style>
 </head>
 <body id="home">
@@ -60,7 +62,20 @@
 <div class="wrap"><div class="hero-layout">
 <div class="hero-copy"><p class="kicker">ILLUSTRATOR / LIVE2D CREATOR</p><h1>わたを</h1><p class="en">WATAWO</p><p class="lead">かわいいを、<br>一緒につくりたい。</p><div class="buttons"><a class="btn primary" href="#works">作品を見る</a><a class="btn secondary" href="#commission">ご依頼について</a></div><div class="hero-links"><a href="https://x.com/watawo_2026" target="_blank" rel="noopener noreferrer">X</a><a href="https://www.youtube.com/@watawo-%E3%82%8F%E3%81%9F%E3%82%92" target="_blank" rel="noopener noreferrer">YouTube</a><a href="https://watawo.fanbox.cc/" target="_blank" rel="noopener noreferrer">FANBOX</a><a href="https://tsunagu.cloud/users/formplsu" target="_blank" rel="noopener noreferrer">つなぐ</a><a href="https://nizima.com/Profile/590013" target="_blank" rel="noopener noreferrer">nizima</a></div></div>
 <div class="hero-art"><img src="assets/hero.png" alt="わたをのメインビジュアル" fetchpriority="high"></div>
-</div><div class="notice notice-schedule"><em>受付状況</em><div class="notice-dates"><span>一括制作 <strong>9月〜</strong></span><span>パーツ分け <strong>4月</strong></span><span>イラスト <strong>3月</strong></span></div><a href="#status">スケジュールを確認</a></div></div>
+</div><section id="news" class="news" aria-labelledby="news-heading">
+<div class="news-heading"><p class="kicker">NEWS</p><h2 id="news-heading">お知らせ</h2></div>
+<div class="news-main">
+<!-- お知らせの更新時は最新記事を先頭へ追加し、11件目以降は削除してください。 -->
+<ul id="news-list" class="news-list">
+<li><time datetime="2027-01-01">2027.01.01</time><a href="#status">2027年の制作受付状況を更新しました</a></li>
+<li><time datetime="2027-01-01">2027.01.01</time><a href="#commission">イラスト制作プラン・追加オプションを更新しました</a></li>
+<li hidden><time datetime="2027-01-01">2027.01.01</time><a href="#commission">VTuberモデル一括制作のオプション料金を更新しました</a></li>
+<li hidden><time datetime="2027-01-01">2027.01.01</time><a href="#estimate">HPをリニューアルし、簡易見積もり機能を追加しました</a></li>
+</ul>
+<button class="news-toggle" id="news-toggle" type="button" aria-expanded="false" aria-controls="news-list" hidden>もっと見る</button>
+</div>
+</section>
+<div class="notice notice-schedule"><em>受付状況</em><div class="notice-dates"><span>一括制作 <strong>9月〜</strong></span><span>パーツ分け <strong>4月</strong></span><span>イラスト <strong>3月</strong></span></div><a href="#status">スケジュールを確認</a></div></div>
 </section>
 <section id="works" class="works"><div class="wrap"><div class="section-head"><div><p class="kicker">制作実績</p><h2>WORKS</h2></div><p>Live2D / Character Design</p></div>
 <div class="work-grid">
@@ -333,5 +348,22 @@ document.querySelector('#estimate-copy').addEventListener('click',async()=>{
 });
 renderEstimate();
 
+
+/* 公開するお知らせは最新10件まで。初期表示は2件。 */
+const newsList=document.querySelector('#news-list'),newsToggle=document.querySelector('#news-toggle');
+function newsVisibleCount(total,expanded){return Math.min(total,expanded?10:2)}
+const allNews=Array.from(newsList.children);
+allNews.slice(10).forEach(item=>item.remove());
+const recentNews=allNews.slice(0,10);
+let newsExpanded=false;
+function renderNews(){
+ const visible=newsVisibleCount(recentNews.length,newsExpanded);
+ recentNews.forEach((item,index)=>{item.hidden=index>=visible});
+ newsToggle.hidden=recentNews.length<=2;
+ newsToggle.textContent=newsExpanded?'閉じる':'もっと見る';
+ newsToggle.setAttribute('aria-expanded',String(newsExpanded));
+}
+newsToggle.addEventListener('click',()=>{newsExpanded=!newsExpanded;renderNews()});
+renderNews();
 </script>
 </body></html>
