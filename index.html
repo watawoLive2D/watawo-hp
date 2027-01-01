@@ -149,6 +149,7 @@
       <div class="estimate-split" id="estimate-split" hidden></div>
       <p class="estimate-note">掲載料金をそのまま加算した参考金額です。追加費用や税の扱いは正式なお見積もりでご案内します。</p>
       <div class="estimate-actions"><button type="button" class="btn secondary" id="estimate-copy">見積もり内容をコピー</button><a class="btn primary" href="#contact">この内容でご相談</a></div>
+      <p class="estimate-note">コピーした見積もり内容は、XのDMに貼り付けてご相談いただけます。</p>
       <p class="estimate-copy-help" id="estimate-copy-status" role="status"></p>
     </aside>
   </div>
@@ -356,7 +357,7 @@ document.querySelector('#estimate-copy').addEventListener('click',async()=>{
  if(result.installments>1){lines.push('希望お支払い回数：'+result.installments+'回','月々の目安：'+estimateCurrency(result.regular)+suffix);if(result.final!==result.regular)lines.push('最終回：'+estimateCurrency(result.final)+suffix)}else lines.push('希望お支払い回数：1回');
  lines.push('※正式なお見積もりは、制作内容の確認後にご案内します。');
  const contents=lines.join('\n');
- try{await navigator.clipboard.writeText(contents);estimateCopyStatus.textContent='見積もり内容をコピーしました。'}
+ try{await navigator.clipboard.writeText(contents);estimateCopyStatus.textContent='見積もり内容をコピーしました。XのDMに貼り付けてご利用ください。'}
  catch{
   const area=document.createElement('textarea');area.value=contents;area.setAttribute('aria-label','見積もり内容');area.readOnly=true;area.style.cssText='display:block;width:100%;min-height:160px;margin-top:8px;font:inherit;font-size:.85rem';estimateCopyStatus.replaceChildren(document.createTextNode('下の見積もり内容を選択してコピーしてください。'),area);area.focus();area.select();
  }
