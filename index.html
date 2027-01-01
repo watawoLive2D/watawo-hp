@@ -1,536 +1,240 @@
 <!doctype html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="わたを｜Illustrator / Live2D Creator。かわいいを、一緒につくりたい。">
-  <title>わたを｜Illustrator / Live2D Creator</title>
-  <style>
-    :root{
-      --blue:#a8c9dc; --blue-deep:#2e455a; --pink:#f4f1df;
-      --purple:#d8e4e9; --ink:#2e455a; --cream:#dcecf3;
-      --white:#fffdf3; --line:#c8dbe4;
-    }
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth}
-    body{margin:0;color:var(--ink);background:var(--cream);font-family:Arial,"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;line-height:1.8}
-    body{cursor:url("data:image/png;base64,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") 4 4, auto}
-    a{color:inherit;text-decoration:none}
-    img{max-width:100%;display:block}
-    .nav{position:fixed;z-index:10;top:18px;left:50%;transform:translateX(-50%);width:min(1120px,calc(100% - 32px));padding:12px 18px;border:1px solid rgba(255,255,255,.8);background:rgba(255,255,255,.78);backdrop-filter:blur(14px);border-radius:999px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 10px 35px rgba(70,100,120,.08)}
-    .logo{font-weight:900;font-size:1.08rem;letter-spacing:.08em;position:relative}.hero-bubble{position:absolute;left:50%;top:8%;transform:translateX(-50%) translateY(-4px);width:max-content;max-width:260px;padding:10px 15px;background:#fff;border:2px solid #bfeaf4;border-radius:16px;color:#4d7f8e;font-size:.76rem;font-weight:700;letter-spacing:0;line-height:1.5;box-shadow:0 8px 22px rgba(65,145,165,.14);opacity:0;visibility:hidden;pointer-events:none;transition:.2s;z-index:30}.hero-art:hover .hero-bubble{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0)}
-    .logo-bubble{position:absolute;left:50%;top:calc(100% + 14px);transform:translateX(-50%) translateY(-4px);width:max-content;max-width:240px;padding:10px 15px;background:#fff;border:2px solid #bfeaf4;border-radius:16px;color:#4d7f8e;font-size:.76rem;font-weight:700;letter-spacing:0;line-height:1.5;box-shadow:0 8px 22px rgba(65,145,165,.14);opacity:0;visibility:hidden;pointer-events:none;transition:.2s;z-index:30}.logo-bubble:before{content:"";position:absolute;left:50%;top:-8px;transform:translateX(-50%) rotate(45deg);width:12px;height:12px;background:#fff;border-left:2px solid #bfeaf4;border-top:2px solid #bfeaf4}.logo:hover .logo-bubble{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0)}
-    @media(max-width:850px){.logo-bubble{left:0;transform:translateX(0) translateY(-4px)}.logo:hover .logo-bubble{transform:translateX(0) translateY(0)}}
-    .logo small{font-size:.67rem;display:block;font-weight:600;color:#7a858d;letter-spacing:.15em}
-    .navlinks{display:flex;gap:20px;font-size:.8rem;font-weight:700}
-    .navlinks a:hover{color:var(--blue-deep)}
-    .hero{min-height:100vh;position:relative;overflow:hidden;padding:120px 6vw 70px;display:grid;grid-template-columns:42% 58%;align-items:center;background:radial-gradient(circle at 18% 28%,#fffdf3 0 16%,transparent 38%),linear-gradient(135deg,#dcecf3,#e9f3f5 58%,#f4f1df)}
-    .blob{position:absolute;border-radius:50%;filter:blur(1px);opacity:.65}
-    .b1{width:280px;height:280px;background:#b7d6e5;left:-100px;bottom:5%}
-    .b2{width:230px;height:230px;background:#f1edda;right:4%;top:12%}
-    .hero-copy{position:relative;z-index:2;max-width:560px}
-    .eyebrow{font-size:.8rem;letter-spacing:.25em;color:var(--blue-deep);font-weight:800}
-    h1{font-size:clamp(3.4rem,8vw,7.5rem);line-height:.9;margin:18px 0 25px;letter-spacing:-.06em}
-    .lead{font-size:clamp(1.05rem,2vw,1.35rem);font-weight:700;margin:0 0 28px}
-    .sub{color:#6f7880;max-width:none;white-space:nowrap}
-    @media(max-width:850px){.sub{white-space:normal}}
-    .buttons{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
-    .hero-links{display:flex;align-items:center;gap:10px;margin-top:15px;font-size:.68rem;color:#7a858d}
-    .hero-links a{padding:3px 7px;border-radius:999px;color:#6b8d99;transition:.2s}
-    .hero-links a:hover{background:#fff;color:var(--blue-deep);box-shadow:0 5px 14px rgba(65,145,165,.08)}
-    .hero-links span{opacity:.45}
-    @media(max-width:850px){.hero-links{justify-content:center;flex-wrap:wrap}}
-    .btn{padding:12px 22px;border-radius:999px;background:var(--ink);color:white;font-weight:800;font-size:.9rem}
-    .btn.alt{background:white;color:var(--ink);border:1px solid var(--line)}
-    .hero-art{position:relative;z-index:1;height:min(82vh,800px);display:flex;align-items:center;justify-content:center}
-    .hero-art:before{content:"";position:absolute;width:75%;aspect-ratio:1;border-radius:50%;background:rgba(168,201,220,.24);box-shadow:0 0 0 30px rgba(244,241,223,.55)}
-    .hero-art{position:relative;z-index:1}.hero-art img{position:relative;z-index:1;cursor:help;width:min(900px,115%);max-height:88vh;object-fit:contain;filter:drop-shadow(0 25px 30px rgba(55,75,90,.14));animation:float 5s ease-in-out infinite}
-    @keyframes float{50%{transform:translateY(-10px) rotate(1deg)}}
-    section{padding:110px 6vw}
-    .wrap{max-width:1120px;margin:auto}
-    .section-head{display:flex;align-items:end;justify-content:space-between;gap:25px;margin-bottom:45px}
-    .section-head h2{font-size:clamp(2rem,4vw,3.5rem);margin:0;letter-spacing:-.04em}
-    .section-head p{margin:0;color:#7b858d}
-    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-    .card{background:white;border:1px solid var(--line);border-radius:26px;padding:30px;min-height:220px;box-shadow:0 15px 45px rgba(60,70,80,.05)}
-    .num{font-size:.75rem;color:var(--blue-deep);font-weight:900;letter-spacing:.2em}
-    .card h3{margin:25px 0 8px;font-size:1.35rem}
-    .works{background:#e9f3f5}
-    .work-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-    .work{aspect-ratio:4/5;background:#f3f4f5;border-radius:20px;overflow:hidden;position:relative}
-    .work img{width:100%;height:100%;object-fit:cover}
-    .work .label{position:absolute;left:12px;bottom:12px;background:rgba(255,255,255,.9);padding:6px 11px;border-radius:999px;font-size:.72rem;font-weight:800}
-    .placeholder{height:100%;display:grid;place-items:center;color:#8c969e;font-size:.8rem;text-align:center;padding:20px}
-    .price{background:linear-gradient(135deg,#dcecf3,#f4f1df)}
-    .price-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
-    .price-inline{margin-top:34px;padding-top:28px;border-top:2px solid #d4f1f7}
-    .price-inline-title{font-size:clamp(1.7rem,3.5vw,2.5rem);font-weight:900;line-height:1.35;letter-spacing:.04em;margin-bottom:16px}
-    .price-card{background:#fff;border:1px solid var(--line);border-radius:26px;padding:24px}
-    .price-card h3{font-size:1.2rem;margin:14px 0 10px}
-    .price-card p{font-size:.9rem;line-height:1.8;margin:10px 0;white-space:normal;overflow-wrap:anywhere;max-width:100%}
-    .price-card strong{font-size:1rem}
-    .price-list{display:flex;flex-direction:column;gap:10px;margin:16px 0}
-    .price-row{display:grid;grid-template-columns:minmax(0,1fr) 155px;align-items:center;gap:14px;font-size:.95rem}
-    .price-row span{white-space:nowrap}
-    .price-row strong{white-space:nowrap;text-align:left}
-    .price-divider{height:1px;background:var(--line);margin:13px 0}
-    .price-card hr{border:0;border-top:1px solid var(--line);margin:12px 0}
-    @media(max-width:850px){.price-card p{white-space:normal}.price-row{grid-template-columns:1fr auto}.price-row span{white-space:normal}.price-grid{grid-template-columns:1fr}}
-    .about{display:grid;grid-template-columns:minmax(0,1fr);align-items:center}
-    .about-inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,.85fr);gap:44px;align-items:center;max-width:1050px;margin:0 auto}
-    .about-copy{min-width:0}
-    .about-copy h2{line-height:1.5;margin:12px 0 18px;white-space:normal}
-    .about-copy p{margin:0;line-height:2;white-space:normal;overflow-wrap:anywhere}
-    .about-image{width:100%;height:auto;display:block;object-fit:contain;border-radius:20px}
-    @media(max-width:700px){.about-inner{grid-template-columns:1fr;gap:24px}.about-image{max-width:460px;margin:0 auto}.about-copy h2{font-size:clamp(1.6rem,6vw,2.2rem)}}
-    .contact-method{margin-top:18px;font-weight:700}
-    .contact-links{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px}
-    .contact{background:#2e455a;color:#fffdf3;text-align:center}
-    .contact p{color:#cbd2d7}
-    .contact .btn{background:white;color:var(--ink);display:inline-block;margin-top:18px}
-    footer{padding:28px 6vw;background:#243746;color:#d8e4e9;font-size:.75rem;text-align:center}
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="わたを｜イラストレーター・Live2Dクリエイター。かわいいを、一緒につくりたい。">
+<title>わたを | WATAWO — Illustration & Live2D</title>
+<style>
+:root{--ink:#26384a;--blue:#a9d7e5;--pale:#e8f5f8;--yellow:#f8df87;--paper:#fffefb;--white:#fff;--line:#d4dfe4;--muted:#536776;--green:#16745e}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:92px}body{margin:0;font-family:Arial,"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;background:var(--paper);color:var(--ink);line-height:1.8}a{color:inherit;text-decoration:none}button,a,summary{touch-action:manipulation}button{font:inherit;color:inherit}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #358ca8;outline-offset:4px}img{display:block;max-width:100%}h1,h2,h3,h4,p,figure{margin:0}h2{font-size:clamp(2.5rem,5.7vw,5rem);font-weight:900;letter-spacing:-.075em;line-height:1.05}h3{line-height:1.45}section{padding:88px 0}.wrap{width:min(1180px,calc(100% - 64px));margin:auto}.section-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:36px}.section-head p{font-weight:700;color:var(--muted);font-size:.94rem}.kicker{font-size:.78rem;font-weight:800;letter-spacing:.15em;color:var(--muted)}.nav{background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}.nav-inner{display:flex;align-items:center;justify-content:space-between;width:min(1320px,calc(100% - 64px));margin:auto;height:77px;gap:24px}.brand{font-size:1.6rem;font-weight:900;letter-spacing:-.09em;white-space:nowrap;line-height:1.1}.brand small{display:block;font-size:.61rem;letter-spacing:.09em;margin-top:5px}.navlinks{display:flex;align-items:center;gap:28px;font-size:.78rem;letter-spacing:.05em;font-weight:800}.navlinks a:not(.nav-contact):hover{color:#26758b}.nav-contact{padding:11px 18px;border-radius:6px;background:var(--ink);color:white}.menu{display:none;background:none;border:1px solid var(--line);border-radius:6px;padding:6px 12px;font-weight:700}.hero{padding:22px 0 0}.hero-layout{display:grid;grid-template-columns: .93fr 1.07fr;min-height:590px;max-width:1320px;margin:auto;overflow:hidden;border:1px solid var(--line);border-radius:14px;background:white}.hero-copy{padding:clamp(32px,5vw,76px);display:flex;flex-direction:column;justify-content:center;position:relative;z-index:1}.hero-copy .kicker{margin-bottom:32px;color:#48778b}.hero-copy h1{font-size:clamp(4.2rem,8vw,8.6rem);line-height:.9;letter-spacing:-.11em;font-weight:900;margin-left:-.06em}.hero-copy .en{font-size:clamp(1.25rem,2vw,1.8rem);letter-spacing:.11em;font-weight:800;margin:12px 0 28px}.hero-copy .lead{font-size:clamp(1.35rem,2.35vw,2.35rem);font-weight:800;line-height:1.6;letter-spacing:-.055em;margin:0 0 32px}.buttons{display:flex;flex-wrap:wrap;gap:10px}.btn{display:inline-flex;justify-content:center;align-items:center;min-height:48px;text-align:center;padding:11px 20px;border:1px solid var(--ink);border-radius:6px;font-weight:800;font-size:.88rem;transition:background .2s,transform .2s}.btn:hover{transform:translateY(-2px)}.btn.primary{background:var(--ink);color:white}.btn.secondary{background:white}.hero-links{display:flex;flex-wrap:wrap;gap:18px;margin-top:28px;font-size:.82rem;font-weight:700;color:var(--muted)}.hero-links a:hover{text-decoration:underline}.hero-art{background:#d9f0f5;position:relative;min-height:470px;overflow:hidden;display:flex;justify-content:center;align-items:center}.hero-art:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 62px,rgba(255,255,255,.4) 62px 124px);mask-image:linear-gradient(to bottom,black,transparent 65%)}.hero-art:after{content:"";position:absolute;left:8%;right:8%;top:15%;bottom:13%;border-radius:50%;border:1px solid white;background:#effbfc75;box-shadow:0 0 0 18px #ffffff35;z-index:0}.hero-art img{position:relative;z-index:1;width:94%;height:100%;max-height:650px;object-fit:contain;filter:drop-shadow(0 14px 17px #36586720)}.sticker{position:absolute;z-index:2;right:25px;top:24px;background:var(--yellow);padding:10px 16px;border:1px solid var(--ink);border-radius:50%;font-size:.82rem;line-height:1.25;font-weight:900;transform:rotate(8deg);text-align:center;box-shadow:3px 4px 0 #26384a}.hero .wrap{width:min(1320px,calc(100% - 64px))}.notice{display:flex;align-items:center;justify-content:space-between;gap:22px;border-bottom:1px solid var(--line);padding:22px 4px}.notice strong{font-size:1rem}.notice em{font-style:normal;background:#e7f4ee;border:1px solid #c4dfd3;color:var(--green);padding:5px 12px;border-radius:4px;font-size:.83rem;font-weight:800;white-space:nowrap}.notice a{font-weight:800;font-size:.86rem;text-decoration:underline;text-underline-offset:4px}.works{padding-top:72px}.work-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 16px}.work{display:block;width:100%;text-align:left;border:0;background:none;padding:0;cursor:pointer}.work-img{aspect-ratio:1;overflow:hidden;background:var(--pale);border:1px solid var(--line);border-radius:8px}.work img{width:100%;height:100%;object-fit:cover;transition:transform .3s}.work:hover img{transform:scale(1.035)}.work-meta{display:flex;align-items:start;justify-content:space-between;gap:5px;margin-top:9px}.work-meta strong{font-size:.95rem}.tag{font-size:.74rem;font-weight:700;color:var(--muted);white-space:nowrap;line-height:1.5;margin-top:3px}.tag.sale{color:var(--green)}.movie{margin-top:54px;display:grid;grid-template-columns:1.4fr 1fr;gap:32px;align-items:center;padding:24px;border:1px solid var(--line);border-radius:12px;background:#f0f8fa}.movie video{width:100%;aspect-ratio:16/9;background:#203744;border-radius:8px;display:block}.movie h3{font-size:clamp(1.2rem,2.1vw,1.8rem);margin:8px 0 12px}.movie p{color:var(--muted)}.commission{background:var(--pale);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.lineup{border:1px solid var(--line);border-radius:9px;overflow:hidden;background:white;margin-bottom:24px}.lineup img{width:100%;max-height:370px;object-fit:contain}.prices{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:14px;align-items:stretch}.price-card{background:white;border:1px solid var(--line);border-radius:9px;padding:26px;display:flex;flex-direction:column}.price-card.featured{border:2px solid var(--ink);position:relative}.price-card h3{font-size:1.25rem;margin:8px 0 14px}.price-card p{font-size:.92rem;color:var(--muted);margin-bottom:16px}.price-card .price-row{display:block;margin-top:12px}.price-row span{font-weight:700;font-size:.88rem;display:block}.price-row strong{display:block;font-size:clamp(1.3rem,2vw,1.75rem);letter-spacing:-.045em;line-height:1.35}.price-row small{font-size:.73rem;letter-spacing:0}.price-card .btn{margin-top:auto;align-self:start}.price-card .price-row:last-of-type{margin-bottom:22px}.detail-panel{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}.detail-panel details{background:white;border:1px solid var(--line);border-radius:9px;padding:0 22px;align-self:start}.detail-panel summary{font-weight:800;font-size:1rem;padding:18px 0;cursor:pointer}.detail-panel ul{padding:0 0 0 20px;columns:2;column-gap:24px;font-size:.9rem;margin:0 0 20px}.detail-panel li{break-inside:avoid;margin-bottom:8px}.detail-panel p{font-size:.88rem;color:var(--muted);margin:0 0 20px}.option-list{margin:0 0 15px}.option-row{display:flex;justify-content:space-between;align-items:start;gap:12px;padding:11px 0;border-top:1px solid var(--line);font-size:.88rem}.option-row strong{white-space:nowrap}.payment{margin-top:20px;background:var(--yellow);border:1px solid #e1ca7d;padding:24px 26px;border-radius:9px;display:grid;grid-template-columns:1fr 1.3fr;gap:24px;align-items:center}.payment strong{font-size:1.35rem;line-height:1.3;display:block}.payment small{font-size:.88rem}.payment p{font-size:.88rem}.schedule-layout{display:grid;grid-template-columns:1fr 1.28fr;gap:30px;align-items:center}.schedule-copy h3{font-size:clamp(1.4rem,2.4vw,2.2rem);margin:0 0 16px;letter-spacing:-.04em}.schedule-copy p{color:var(--muted);margin-bottom:12px}.months{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.month{padding:20px 10px;text-align:center;background:#f4f6f7;border:1px solid var(--line);border-radius:6px}.month strong{display:block;font-size:1.55rem;line-height:1.3}.month span{display:block;margin-top:7px;font-size:.83rem;color:var(--muted);font-weight:700}.month.available{background:#e2f4ec;border:1px solid #92c6b3}.month.available span{color:var(--green)}.guide{background:#f4f7f7;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.flow div{border-top:3px solid var(--blue);background:white;padding:20px;border-radius:3px 3px 8px 8px}.flow h3{font-size:1.05rem;margin-bottom:8px}.flow p{font-size:.88rem;color:var(--muted)}.guide-note{margin-top:20px;font-size:.92rem;color:var(--muted)}.about-layout{display:grid;grid-template-columns:.75fr 1.25fr;gap:30px;align-items:center}.about-art{border-radius:8px;background:var(--pale);border:1px solid var(--line);overflow:hidden}.about-art img{width:100%;aspect-ratio:1;object-fit:cover}.about-copy h3{font-size:clamp(1.4rem,2.4vw,2.2rem);margin:10px 0 18px;letter-spacing:-.05em}.about-copy p{margin-bottom:10px}.likes{display:flex;flex-wrap:wrap;gap:7px;margin-top:17px}.likes span{font-size:.83rem;font-weight:700;background:#e9f4f7;padding:6px 10px;border-radius:4px}.contact{background:var(--ink);color:#fff;padding:76px 0}.contact h2{color:#fff}.contact-layout{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}.contact h3{font-size:1.5rem;margin-top:15px}.contact p{color:#d8e7eb;margin:14px 0}.contact .btn{background:var(--yellow);border-color:var(--yellow);color:var(--ink)}.contact .hero-links{color:#e3f0f2;margin-top:22px}.footer{padding:22px 0;background:#182936;color:#d6e1e5;font-size:.81rem}.footer .wrap{display:flex;justify-content:space-between;gap:12px}.footer a{text-decoration:underline}.lightbox{background:#172b37e8;padding:18px;border:0;border-radius:13px;color:white;max-width:min(94vw,1000px);max-height:94vh;overflow:auto}.lightbox::backdrop{background:#16252ee5}.lightbox img{max-height:78vh;max-width:100%;margin:auto;object-fit:contain;border-radius:5px}.lightbox p{text-align:center;padding-top:8px;font-weight:800}.lightbox .close{display:block;margin:0 0 8px auto;background:white;border:0;border-radius:5px;cursor:pointer;padding:4px 12px;color:var(--ink)}.preview-fallback{font-size:.85rem;color:var(--muted)}@media(max-width:950px){.navlinks{gap:14px}.nav-inner{width:calc(100% - 32px)}.hero-layout{grid-template-columns:1fr 1fr;min-height:480px}.hero-copy{padding:30px}.hero-art{min-height:420px}.work-grid{grid-template-columns:repeat(3,1fr)}.prices{grid-template-columns:1fr 1fr}.price-card.featured{grid-column:1/-1}.flow{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){html{scroll-padding-top:72px}.wrap,.hero .wrap{width:calc(100% - 34px)}section{padding:54px 0}.nav-inner{height:64px}.menu{display:block}.navlinks{display:none;position:absolute;top:64px;left:0;right:0;background:var(--paper);padding:18px;flex-direction:column;align-items:stretch;gap:0;border-bottom:1px solid var(--line)}.navlinks.open{display:flex;box-shadow:0 10px 18px #26384a15}.navlinks a{padding:12px}.hero{padding-top:12px}.hero-layout{grid-template-columns:1fr;min-height:0}.hero-copy{padding:30px 22px}.hero-copy .kicker{margin-bottom:22px}.hero-copy .en{margin:12px 0 18px}.hero-copy .lead{margin:0 0 24px}.hero-art{min-height:270px;height:100vw;max-height:410px}.sticker{top:16px;right:16px}.notice{flex-wrap:wrap;gap:8px;padding:16px 0}.notice strong{font-size:.9rem}.notice a{margin-left:auto}.section-head{margin-bottom:24px;align-items:start;flex-direction:column;gap:9px}.works{padding-top:48px}.work-grid{grid-template-columns:repeat(2,1fr);gap:17px 9px}.work-meta{flex-direction:column;gap:0}.work-meta strong{font-size:.9rem}.tag{margin-top:0}.movie,.schedule-layout,.detail-panel,.about-layout,.contact-layout,.payment{grid-template-columns:1fr;gap:18px}.movie{margin-top:34px;padding:12px}.movie>div{padding:4px 8px 12px}.prices{grid-template-columns:1fr}.price-card.featured{grid-column:auto}.price-card{padding:22px}.detail-panel details{padding:0 15px}.detail-panel ul{columns:1}.months{gap:7px}.month{padding:16px 6px}.flow{gap:9px}.flow div{padding:14px}.about-art{max-width:340px}.contact{padding:48px 0}.contact-layout{gap:6px}.footer .wrap{flex-wrap:wrap}.option-row{font-size:.85rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
 
+/* 簡易見積もり */
+.estimate{margin-top:30px;border:1px solid var(--line);border-radius:12px;background:white;overflow:hidden;scroll-margin-top:96px}
+.estimate-header{padding:26px 28px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:20px;background:#f8fcfd}
+.estimate-header h3{font-size:clamp(1.45rem,2.5vw,2rem);letter-spacing:-.045em;margin-top:3px}
+.estimate-header p:last-child{font-size:.88rem;color:var(--muted);max-width:385px}
+.estimate-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(260px,1fr);gap:24px;padding:26px 28px;align-items:start}
+.estimate-form fieldset{border:0;padding:0;margin:0 0 24px;min-width:0}
+.estimate-form legend,.estimate-label{font-weight:800;font-size:1rem;margin-bottom:10px;display:block}
+.estimate-select{width:100%;padding:12px 38px 12px 12px;border:1px solid #9eb6bf;border-radius:6px;background:white;color:var(--ink);font:inherit;appearance:none;background-image:linear-gradient(45deg,transparent 50%,#536776 50%),linear-gradient(135deg,#536776 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+.estimate-choices{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.estimate-option{display:flex;gap:9px;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:6px;padding:10px;min-height:66px;cursor:pointer}
+.estimate-option:has(input:checked){border-color:#a1c5d2}
+.estimate-option span{display:block;font-size:.85rem;font-weight:700;line-height:1.4}
+.estimate-option small{font-size:.8rem;color:var(--muted);display:block;margin-top:4px}
+.estimate-option input[type=checkbox]{accent-color:var(--ink);width:18px;height:18px;flex-shrink:0}
+.estimate-option input[type=number]{width:58px;min-width:0;border:1px solid #a9bdc6;border-radius:5px;padding:6px 3px;text-align:center;color:var(--ink);font:inherit;font-size:.9rem}
+.estimate-note{font-size:.85rem;color:var(--muted);margin:8px 0 0}
+.estimate-form [hidden],.estimate-summary [hidden]{display:none!important}
+.estimate-summary{position:sticky;top:98px;background:var(--pale);border:1px solid #bdd8e1;border-radius:9px;padding:22px}
+.estimate-total-label{font-weight:800;font-size:.9rem}
+.estimate-total{display:block;font-size:clamp(2rem,3.3vw,3.1rem);font-weight:900;letter-spacing:-.06em;line-height:1.25;margin:4px 0 7px;overflow-wrap:anywhere}
+.estimate-summary .estimate-breakdown{margin:16px 0;padding:0;list-style:none;border-top:1px solid #c3d9e2}
+.estimate-breakdown li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #c3d9e2;padding:8px 0;font-size:.83rem}
+.estimate-breakdown strong{white-space:nowrap}
+.estimate-split{background:white;border:1px solid #cfdee3;border-radius:6px;padding:12px;margin:14px 0 12px;font-size:.88rem}
+.estimate-split strong{display:block;font-size:1.25rem}
+.estimate-actions{display:grid;gap:8px;margin-top:16px}
+.estimate-actions button{cursor:pointer;width:100%}
+.estimate-reset{border:0;background:transparent;text-decoration:underline;cursor:pointer;font-size:.85rem;align-self:start;padding:6px}
+.estimate-copy-help{font-size:.82rem;color:var(--muted);margin-top:7px}
+@media(max-width:940px){.estimate-grid{grid-template-columns:1fr 1fr;padding:20px;gap:16px}.estimate-choices{grid-template-columns:1fr}.estimate-header{padding:20px}}
+@media(max-width:700px){.estimate-header,.estimate-grid{padding:18px}.estimate-header{flex-direction:column;align-items:start;gap:8px}.estimate-grid{grid-template-columns:1fr}.estimate-summary{position:static}.estimate-choices{grid-template-columns:1fr 1fr}.estimate-option{min-height:76px;gap:5px;padding:8px}.estimate-option input[type=number]{width:45px}}
+@media(max-width:390px){.estimate-choices{grid-template-columns:1fr}}
 
-    .links{background:linear-gradient(180deg,#f7fdff 0%,#eefaff 100%)}
-    .link-showcase{max-width:820px;margin:auto;background:rgba(255,255,255,.82);border:3px solid #fff;border-radius:34px;padding:34px;box-shadow:0 22px 55px rgba(67,155,180,.12),inset 0 0 0 1px #d4f1f7}
-    .link-sign{width:max-content;max-width:100%;margin:0 auto 28px;padding:13px 30px;background:#fff;border:3px solid #bfeaf4;border-radius:18px;box-shadow:0 7px 0 #d9f5fa;color:#4d9eb7;text-align:center;font-weight:900;letter-spacing:.14em}
-    .link-sign small{display:block;margin-top:3px;font-size:.62rem;letter-spacing:.18em;color:#8caab4}
-    .link-category{margin:28px 0 12px;color:#4d93a8;font-size:1rem;font-weight:900;letter-spacing:.08em}
-    .link-category:first-of-type{margin-top:0}
-    .link-list{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-    .link-button{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 18px;border-radius:18px;background:#fff;border:2px solid #d8f3f8;color:#416f7e;font-weight:800;transition:.2s;box-shadow:0 7px 18px rgba(65,145,165,.06)}
-    .link-button:hover{transform:translateY(-3px);border-color:#a9dfeb;box-shadow:0 12px 25px rgba(65,145,165,.12);color:#3f9fbd}
-    .link-arrow{font-size:1.1rem;color:#7db8c7}
-    .link-disabled{opacity:.55;cursor:default}
-    .link-disabled:hover{transform:none;color:#416f7e;border-color:#d8f3f8;box-shadow:0 7px 18px rgba(65,145,165,.06)}
-    @media(max-width:850px){.link-showcase{padding:26px 18px}.link-list{grid-template-columns:1fr}}
-
-    .live2d-work-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-    .live2d-work{background:#fff;border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:0 15px 40px rgba(60,70,80,.06);cursor:pointer;transition:transform .2s,box-shadow .2s}
-    .live2d-work:hover{transform:translateY(-4px);box-shadow:0 20px 50px rgba(60,70,80,.12)}
-    .live2d-work img{width:100%;aspect-ratio:1/1;object-fit:cover}
-    .live2d-work.sold-out{position:relative}
-    .live2d-work.sold-out:after{content:"完売しました";position:absolute;left:50%;bottom:14px;transform:translateX(-50%);padding:7px 18px;border-radius:999px;background:rgba(46,69,90,.9);color:#fff;font-size:.85rem;font-weight:900;letter-spacing:.08em;white-space:nowrap;box-shadow:0 4px 14px rgba(30,50,60,.2);pointer-events:none}
-    .live2d-work.on-sale{position:relative}
-    .live2d-work.on-sale:after{content:"販売中";position:absolute;left:50%;bottom:14px;transform:translateX(-50%);padding:7px 18px;border-radius:999px;background:rgba(63,143,128,.94);color:#fff;font-size:.85rem;font-weight:900;letter-spacing:.08em;white-space:nowrap;box-shadow:0 4px 14px rgba(30,50,60,.2);pointer-events:none}
-    .live2d-work.commission{position:relative}
-    .live2d-work.commission:after{content:"commission";position:absolute;left:50%;bottom:14px;transform:translateX(-50%);padding:5px 14px;border-radius:999px;background:rgba(76,126,158,.94);color:#fff;font-size:.72rem;font-weight:900;letter-spacing:.08em;white-space:nowrap;box-shadow:0 4px 14px rgba(30,50,60,.2);pointer-events:none}
-    .live2d-work.coming-soon{position:relative}
-    .live2d-work.coming-soon:after{content:"COMING SOON";position:absolute;left:50%;bottom:14px;transform:translateX(-50%);padding:6px 15px;border-radius:999px;background:rgba(46,69,90,.88);color:#fff;font-size:.75rem;font-weight:900;letter-spacing:.08em;white-space:nowrap;box-shadow:0 4px 14px rgba(30,50,60,.2);pointer-events:none}
-
-    .live2d-work .work-info{display:none}
-    .lightbox{position:fixed;z-index:100;inset:0;background:rgba(20,25,30,.86);display:none;align-items:center;justify-content:center;padding:30px}
-    .lightbox.is-open{display:flex}
-    .lightbox img{max-width:min(92vw,1100px);max-height:90vh;width:auto;height:auto;object-fit:contain;border-radius:12px;box-shadow:0 25px 80px rgba(0,0,0,.35)}
-    .lightbox-close{position:absolute;right:22px;top:16px;width:48px;height:48px;border:0;border-radius:50%;background:rgba(255,255,255,.92);color:#27313a;font-size:28px;line-height:1;cursor:pointer}
-    .lightbox-caption{position:absolute;left:50%;bottom:48px;transform:translateX(-50%);color:#fff;font-size:1rem;font-weight:800;white-space:nowrap;text-align:center;text-shadow:0 2px 8px rgba(0,0,0,.45)}
-    .lightbox-caption a{color:#fff;text-decoration:none;margin-left:3px}
-    .lightbox-caption a:hover{text-decoration:underline}
-    .lightbox-hint{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);color:#fff;font-size:.75rem;opacity:.8;white-space:nowrap}
-
-    .status{background:linear-gradient(180deg,#e9faff 0%,#f7fdff 100%);position:relative;overflow:hidden}
-    .status:before{content:"";position:absolute;left:0;right:0;top:0;height:28px;background:repeating-linear-gradient(90deg,#fff 0 70px,#bcebf5 70px 140px);border-radius:0 0 35px 35px;opacity:.9}
-    .status .wrap{position:relative}
-    .status-showcase{margin-top:20px;background:rgba(255,255,255,.78);border:4px solid #fff;border-radius:34px;padding:42px 34px 30px;box-shadow:0 22px 55px rgba(67,155,180,.14),inset 0 0 0 1px #cceff6}
-    .status-sign{width:max-content;max-width:100%;margin:0 auto 38px;padding:13px 34px;background:#fff;border:3px solid #bfeaf4;border-radius:18px;box-shadow:0 7px 0 #d9f5fa;color:#4d9eb7;text-align:center;font-weight:900;letter-spacing:.14em}
-    .status-sign small{display:block;margin-top:5px;font-size:clamp(.9rem,1.8vw,1.08rem);font-weight:900;letter-spacing:.12em;color:#357f96}
-    .status-note{ text-align:center;margin:26px auto 0;color:#526f79;font-size:.96rem;font-weight:700;line-height:1.9}
-    .status-note>p{margin:18px auto 0;max-width:760px}
-    .status-note .illustration-note{font-size:.88rem;font-weight:600;color:#607b85}
-    .status-scoops{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;align-items:end;width:100%;margin:0 auto}
-    .status-card{position:relative;cursor:help;min-height:180px;padding:12px 8px 10px;border-radius:20px 20px 14px 14px;background:linear-gradient(180deg,#fff,#f5fcff);border:2px solid #fff;box-shadow:0 8px 18px rgba(60,140,165,.10);text-align:center}
-    .status-card:before{content:"";position:absolute;left:8%;right:8%;top:0;height:10px;border-radius:0 0 10px 10px;background:#b9eaf4}
-    .status-card.closed:before{background:#f3b9c9}
-    .status-card.adjust:before{background:#e9cf9b}
-    .status-card.open:before{background:#9edfd2}
-    .month{font-size:.9rem;font-weight:900;color:#4a92a8;margin-top:7px}
-    .status-scoop{width:72px;height:72px;margin:10px auto 8px;border-radius:50% 50% 45% 45%;background:radial-gradient(circle at 35% 25%,#fff 0 7%,transparent 8%),linear-gradient(145deg,#d9f6fb,#a9e5f1);border:4px solid #fff;box-shadow:inset -8px -10px 18px rgba(66,161,184,.13),0 8px 16px rgba(70,150,175,.13);display:grid;place-items:center;font-size:2rem;font-weight:900;color:#4dabc4}
-    .closed .status-scoop{background:linear-gradient(145deg,#ffe1e8,#f5b6c8);color:#d35d7b}
-    .adjust .status-scoop{background:linear-gradient(145deg,#fff4d8,#efd69f);color:#bd9449}
-    .open .status-scoop{background:linear-gradient(145deg,#e0fbf5,#9edfd2);color:#3fa995}
-    .status-card::after{content:attr(data-note);position:absolute;left:50%;bottom:calc(100% + 12px);transform:translateX(-50%) translateY(6px);width:240px;padding:12px 14px;background:rgba(39,49,58,.95);color:#fff;border-radius:14px;font-size:.75rem;line-height:1.6;font-weight:600;text-align:left;opacity:0;visibility:hidden;pointer-events:none;transition:.2s;box-shadow:0 12px 30px rgba(30,50,60,.2);z-index:20}.status-card::before{z-index:1}.status-card:hover::after{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0)}
-    .status-text{display:inline-block;padding:4px 11px;border-radius:999px;background:#eefaff;color:#4d93a8;font-size:.78rem;font-weight:900}
-    .closed .status-text{background:#fff0f4;color:#c85e79}
-    .adjust .status-text{background:#fff8e9;color:#ad8742}
-    .open .status-text{background:#edfbf7;color:#3d9c8a}
-    .status-note{text-align:center;margin:26px auto 0;color:#6f858d;font-size:.82rem}
-    .start-months{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin:0 auto 16px}
-    .start-month{min-width:118px;padding:13px 18px 15px;border:2px solid #d8edf3;border-radius:18px;background:linear-gradient(180deg,#fff 0%,#f3fbff 100%);box-shadow:0 7px 18px rgba(65,145,165,.09);display:flex;flex-direction:column;align-items:center;gap:7px}
-    .start-month>strong{font-size:clamp(1.35rem,2.8vw,1.8rem);line-height:1.25;color:#357f96}
-    .start-status{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;font-size:1.8rem;font-weight:900;line-height:1}
-    .start-status.closed{background:#fff0f3;color:#d45d78;border:2px solid #f5c3cf}
-    .start-status.open{background:#e8faf4;color:#299b7f;border:2px solid #a9e5d3}
-    @media(max-width:480px){.start-months{gap:8px}.start-month{min-width:calc(33.333% - 6px);padding:11px 6px 13px}.start-status{width:40px;height:40px;font-size:1.55rem}}
-
-    .status-note p:first-child strong{display:inline-block;font-size:clamp(1.45rem,3vw,2rem);line-height:1.3;color:#357f96;margin:0 3px;letter-spacing:.04em}
-    .commission-table{border:2px solid #d8f3f8;border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 10px 25px rgba(65,145,165,.07)}
-    .commission-head,.commission-row{display:grid;grid-template-columns:90px 1fr 1fr;align-items:center}
-    .commission-head{background:#eefaff;color:#4d93a8;font-weight:900;letter-spacing:.04em}
-    .commission-head>div,.commission-row>div{padding:14px 12px;text-align:center}
-    .commission-head>div:nth-child(2),.commission-row>div:nth-child(2){border-right:2px solid #d8f3f8}
-    .commission-row{border-top:1px solid #e5f3f6}
-    .commission-row .month{font-weight:900;color:#4a92a8}
-    .status-pill{display:inline-block;min-width:92px;padding:5px 12px;border-radius:999px;font-size:.78rem;font-weight:900}
-    .closed-pill{background:#fff0f4;color:#c85e79}
-    .adjust-pill{background:#fff8e9;color:#ad8742}
-    .open-pill{background:#edfbf7;color:#3d9c8a}
-    .illustration-pill{background:#eefaff;color:#4d93a8}
-    .illustration-note{text-align:center;margin:8px auto 0;color:#6f858d;font-size:.82rem}
-
-    .illustration-status{margin-top:34px;padding-top:30px;border-top:2px dashed #cceff6}
-    .illustration-status .status-sign{margin-bottom:22px}
-    .illustration-status-box{display:flex;align-items:center;justify-content:center;gap:20px;padding:22px 26px;background:#fff;border:2px solid #d8f3f8;border-radius:22px;box-shadow:0 10px 25px rgba(65,145,165,.07);color:#416f7e}
-    .illustration-status-icon{width:58px;height:58px;flex:0 0 58px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#e0fbf5,#9edfd2);color:#3fa995;font-size:1.7rem;font-weight:900}
-    .illustration-status-box strong{font-size:1.05rem;color:#3f8f80}
-    .illustration-status-box p{margin:4px 0 0;font-size:.8rem;color:#6f858d}
-    @media(max-width:850px){.illustration-status-box{display:block;text-align:center}.illustration-status-icon{margin:0 auto 12px}.illustration-status-box p{font-size:.78rem}}
-    @media(max-width:850px){.commission-head,.commission-row{grid-template-columns:58px 1fr 1fr}.commission-head>div,.commission-row>div{padding:11px 5px;font-size:.74rem}.status-pill{width:36px;height:36px;font-size:1rem}}
-    @media(max-width:850px){
-      .status-showcase{padding:35px 16px 24px}
-      .status-scoops{grid-template-columns:repeat(2,1fr)}
-      .status-card{min-height:240px}
-    }
-    @media(max-width:850px){.live2d-work-grid{grid-template-columns:1fr}}
-    @media(max-width:850px){
-      .nav{top:10px}.navlinks{display:none}
-      .hero{grid-template-columns:1fr;padding-top:120px;text-align:center}
-      .hero-copy{margin:auto}.buttons{justify-content:center}
-      .hero-art{height:58vh;margin-top:-30px}.hero-art img{width:115%}
-      .cards,.work-grid,.price-grid,.about{grid-template-columns:1fr}
-      section{padding:80px 5vw}
-      .section-head{display:block}.section-head p{margin-top:10px}
-      .work-grid{grid-template-columns:repeat(2,1fr)}
-    }
-  .commission-row .status-text{margin-left:8px}.commission-row>div:nth-child(2),.commission-row>div:nth-child(3){display:flex;align-items:center;justify-content:center;gap:4px}@media(max-width:850px){.commission-row .status-text{display:none}}
-  
-    /* Center the whole site and leave usable side gutters for decorative images */
-    main{width:min(1200px,100%);margin-inline:auto;overflow:hidden}
-    body>footer{width:min(1200px,100%);margin-inline:auto}
-    .hero{padding-left:clamp(24px,4vw,56px);padding-right:clamp(24px,4vw,56px)}
-    section{padding-left:clamp(22px,4vw,54px);padding-right:clamp(22px,4vw,54px)}
-    body{background:#dcecf3}
-    @media(max-width:850px){
-      main,body>footer{width:100%}
-      .hero{padding-left:22px;padding-right:22px}
-      section{padding-left:18px;padding-right:18px}
-    }
-
-
-    /* Live2D price details */
-    .price-grid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
-    .price-grid>.price-card:nth-child(1){grid-column:1;grid-row:1}
-    .price-grid>.price-card:nth-child(2){grid-column:1;grid-row:2}
-    .price-grid>.price-card:nth-child(3){grid-column:2;grid-row:1 / span 2;width:100%;align-self:stretch}
-    .illustration-price-section{margin-top:26px}
-    .illustration-menu-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:22px auto 0;max-width:1120px;align-items:stretch}
-    .illustration-menu-grid .price-card{width:100%;height:100%}
-    .illustration-plan-price{margin:12px 0 16px;color:#b66d45;font-size:1.8rem;font-weight:900;text-align:center}
-    .illustration-detail-list{padding-left:1.2em;margin:0;color:#805d4b;font-size:.88rem;line-height:1.9}
-    .illustration-detail-list li::marker{color:#d6a184}
-    .illustration-detail-note{margin:12px 0 0;color:#805d4b;font-size:.84rem;line-height:1.8}
-    @media(max-width:850px){.illustration-menu-grid{grid-template-columns:1fr;gap:14px}}
-    .illustration-price-section .illustration-price-card{width:100%;max-width:760px;margin:0 auto}
-    .illustration-price-section .price-list{max-width:620px;margin:0 auto}
-    .price-installment{margin:18px auto 10px;padding:18px 22px;max-width:900px;text-align:center;background:linear-gradient(135deg,#eefaff,#f5f1ff);border:2px solid #c9eaf2;border-radius:18px;color:#357f96;font-size:clamp(1.35rem,3.2vw,2rem);font-weight:900;line-height:1.45;box-shadow:0 8px 20px rgba(65,145,165,.08)}
-    .price-installment small{display:block;margin-top:5px;font-size:.78rem;font-weight:600;color:#607b85}
-    .price-payment-notes{margin:10px auto 24px;text-align:center;color:#607b85;font-size:.86rem;line-height:1.9}
-    .price-payment-notes p{margin:3px 0}
-    .price-character-gallery{width:100%;max-width:1200px;margin:0 auto 26px;text-align:center}
-    .price-character-gallery img{display:block;width:100%;height:auto;object-fit:contain;border-radius:12px}
-
-    @media(max-width:600px){.price-installment{padding:15px 12px}.price-payment-notes{font-size:.78rem}}
-    .price-subtitle{margin:18px 0 10px;color:#4d93a8;font-size:1.1rem;line-height:1.6}
-    .included-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 18px;padding-left:1.2em;margin:0;color:#607b85;font-size:.95rem;line-height:1.8}
-    .included-list li::marker{color:#80c9d9}
-    .price-note{font-size:.76rem!important;color:#7c8d93!important;margin-top:14px!important}
-    .option-list{display:grid;gap:0}
-    .option-row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:9px 0;border-bottom:1px solid #e5f3f6;font-size:.84rem;line-height:1.5}
-    .option-row:last-child{border-bottom:0}
-    .option-row strong{white-space:nowrap;color:#416f7e}
-    .option-price-card h3{margin-bottom:12px}
-    /* Separate illustration pricing visually from Live2D model pricing */
-    .illustration-price-card{background:linear-gradient(145deg,#fff8f1,#fff1e8);border:2px solid #f0d2bf;box-shadow:0 8px 22px rgba(180,125,95,.08)}
-    .illustration-price-card .num{color:#b87959}
-    .illustration-price-card h3{color:#87583f}
-    .illustration-price-card .price-row{color:#805d4b}
-    .illustration-price-card .price-row strong{color:#b66d45}
-    @media(max-width:850px){.price-grid{grid-template-columns:1fr}.price-grid>.price-card:nth-child(1),.price-grid>.price-card:nth-child(2),.price-grid>.price-card:nth-child(3){grid-column:1;grid-row:auto;width:100%}.included-list{grid-template-columns:1fr}}
-
-  
-    /* ABOUT refresh: editorial, minimal, and limited to this section */
-    .about-section{background:#f7f6f3;color:#34383d;position:relative;overflow:hidden}
-    .about-section .wrap{max-width:1100px;margin:0 auto}
-    .about-heading{text-align:center;margin:0 auto 34px}
-    .about-kicker,.about-label{display:inline-block;color:#817b91;font-size:.72rem;font-weight:800;letter-spacing:.2em}
-    .about-heading h2{margin:8px 0 2px;font-size:clamp(2rem,4vw,3.1rem);letter-spacing:.04em;color:#34383d}
-    .about-heading p{margin:0;color:#8a8b91;font-size:.7rem;letter-spacing:.18em}
-    .about-panel{max-width:1000px;margin:0 auto;padding:clamp(22px,4vw,48px);background:rgba(255,255,255,.82);border:1px solid #e9e6e2;border-radius:28px;box-shadow:0 18px 55px rgba(49,53,60,.045)}
-    .about-profile{display:block}
-    .about-copy h3,.about-likes h3{margin:10px 0 18px;color:#34383d;font-size:clamp(1.35rem,2.5vw,1.8rem);line-height:1.5}
-    .about-copy p{margin:0 0 13px;color:#66666d;font-size:.94rem;line-height:2.05}
-    
-    .about-likes{position:relative;margin-top:34px;padding:28px 190px 28px 30px;background:#f4f2f5;border-radius:22px;overflow:hidden;min-height:190px}
-    .about-likes h3{margin-bottom:18px}
-    .about-like-list{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:9px;padding:0;margin:0;list-style:none;max-width:760px}
-    .about-like-list li{padding:8px 14px;border:1px solid #e4dfe8;border-radius:999px;background:rgba(255,255,255,.82);color:#625d6d;font-size:.82rem}
-    .about-cat-decoration{position:absolute;right:22px;bottom:-8px;z-index:0;width:145px;height:178px;object-fit:contain;opacity:.24;pointer-events:none}.about-likes-copy{position:relative;z-index:1}
-    @media(max-width:700px){.about-heading{margin-bottom:24px}.about-panel{padding:22px 18px;border-radius:22px}.about-profile{display:block}.about-likes{margin-top:22px;padding:22px 105px 22px 18px;min-height:175px;border-radius:22px}.about-like-list{gap:7px}.about-like-list li{font-size:.76rem;padding:7px 11px}}.about-cat-decoration{right:8px;bottom:-5px;width:95px;height:125px;opacity:.24}
-
-  </style>
+</style>
 </head>
-<body>
-  <nav class="nav">
-    <a class="logo" href="#home">わたを<small>ILLUSTRATOR / LIVE2D CREATOR</small></a>
-    <div class="navlinks">
-      <a href="#status">COMMISSION</a><a href="#works">WORKS</a><a href="#about">ABOUT</a><a href="#contact">CONTACT</a>
-    </div>
-  </nav>
-
-  <main id="home">
-    <section class="hero">
-      <div class="blob b1"></div><div class="blob b2"></div>
-      <div class="hero-copy">
-        <div class="eyebrow">ILLUSTRATOR / LIVE2D CREATOR</div>
-        <h1>わたを</h1>
-        <p class="lead">かわいいを、<br>一緒につくりたい。</p>
-        <div class="buttons">
-          <a class="btn" href="#contact">ご依頼・お問い合わせ</a>
-          <a class="btn alt" href="#works">作品を見る</a>
-        </div>
-        <div class="hero-links">
-          <a href="https://x.com/watawo_2026" target="_blank" rel="noopener noreferrer">X</a>
-          <a href="https://www.youtube.com/@watawo-%E3%82%8F%E3%81%9F%E3%82%92" target="_blank" rel="noopener noreferrer">YouTube</a>
-          <a href="https://watawo.fanbox.cc/" target="_blank" rel="noopener noreferrer">FANBOX</a>
-          <span>｜</span>
-          <a href="https://tsunagu.cloud/users/formplsu" target="_blank" rel="noopener noreferrer">つなぐ</a>
-          <a href="https://nizima.com/Profile/590013" target="_blank" rel="noopener noreferrer">nizima</a>
-        </div>
-      </div>
-      <div class="hero-art">
-        <span class="hero-bubble" id="heroBubble"></span>
-        <img src="assets/hero.png" alt="わたをのメインビジュアル">
-      </div>
-    </section>
-
-
-    <section id="status" class="status">
-      <div class="wrap">
-        <div class="section-head"><h2>COMMISSION</h2></div>
-        <div class="status-showcase">
-          <div class="status-sign">COMMISSION<small>着手時期</small></div>
-
-          <div class="status-note">
-            <div class="start-months" aria-label="2027年の着手時期"><div class="start-month"><strong>1月</strong><span class="start-status closed" aria-label="受付停止">×</span></div><div class="start-month"><strong>2月</strong><span class="start-status closed" aria-label="受付停止">×</span></div><div class="start-month"><strong>3月</strong><span class="start-status closed" aria-label="受付停止">×</span></div><div class="start-month"><strong>4月</strong><span class="start-status closed" aria-label="受付停止">×</span></div><div class="start-month"><strong>5月</strong><span class="start-status closed" aria-label="受付停止">×</span></div><div class="start-month"><strong>6月</strong><span class="start-status open" aria-label="受付中">○</span></div></div>
-            <p><strong>2027年5月までの着手枠は受付を停止しております。</strong><br><strong>6月着手分よりご相談いただけます。</strong></p>
-            <p><strong>着手時期は目安です。</strong><br><strong>1ヶ月から２ヶ月前のご相談をお願いします。</strong><br><strong>ご希望の内容や制作状況によりスケジュールを調整いたします。</strong></p>
-            <p class="illustration-note"><strong>パーツ分けイラストのみをご希望の場合</strong><br><strong>信頼できるモデラーさまをご紹介することも可能です。</strong></p>
-          </div>
-
-          <div class="price-inline">
-            <div class="price-inline-title">Ｖｔｕｂｅｒモデル　料金表</div>
-            <div class="price-installment">最大10回まで分割支払い可能<small>利息や特別な手数料はかかりません</small></div>
-            <div class="price-payment-notes">
-              <p>着手時期は、制作スケジュールにより変動いたします。</p>
-              <p>分割回数については、ご希望に添えない場合がございます。</p>
-              <p>納品は、ご依頼料金の全額お支払い確認後となります。</p>
-            </div>
-            <div class="price-character-gallery">
-              <img src="assets/横並び.png" alt="VTuberモデル制作実績のキャラクター一覧">
-            </div>
-            <div class="price-grid">
-              <article class="price-card live2d-price-card"><span class="num">VTuberモデル制作</span>
-                <h3>モデル一括制作 基本料金</h3>
-                <p>キャラクターデザイン・イラスト制作・パーツ分け・モデリングに加え、納品後の設定サポートまで含む基本料金です。</p>
-                <div class="price-list">
-                  <div class="price-row"><span>上半身モデル</span><strong>¥190,000（税込）</strong></div>
-                  <div class="price-row"><span>全身モデル</span><strong>¥230,000（税込）</strong></div>
-                </div>
-                <div class="price-divider"></div>
-                <h4 class="price-subtitle">基本料金に含まれる内容<br><small>（基本内容で十分に魅力的になるようにしています）</small></h4>
-                <ul class="included-list">
-                  <li>目の開閉</li><li>笑顔の目・ジト目</li><li>目玉の上下左右</li><li>眉の上下</li>
-                  <li>瞳・瞳ハイライトの揺れ</li><li>口の開閉／あいうえお・んの動き</li><li>呼吸</li>
-                  <li>体・髪・胸の揺れ（縦揺れ時にふわっとなる動き込み）</li><li>服・装飾品の揺れ</li>
-                  <li>照れ・青ざめ</li><li>顔の上下左右（XYZ軸）</li><li>体の上下左右（XYZ軸）</li>
-                </ul>
-                <p class="price-note">※デザインや衣装の複雑さ、追加仕様によって別途お見積もりとなる場合があります。</p>
-              </article>
-              <article class="price-card"><span class="num">PARTS ILLUSTRATION</span><h3>パーツ分けイラストのみ</h3>
-                <div class="price-list">
-                  <div class="price-row"><span>VTuberモデル用パーツ分け</span><strong>¥100,000～</strong></div>
-                </div>
-              </article>
-              <article class="price-card option-price-card"><span class="num">OPTION</span><h3>追加オプション</h3>
-                <div class="option-list">
-                  <div class="option-row"><span>追加表情差分（切り替えのみ）</span><strong>¥2,000</strong></div>
-                  <div class="option-row"><span>追加表情差分（アニメーション）</span><strong>¥3,000</strong></div>
-                  <div class="option-row"><span>ケモミミ・しっぽ</span><strong>¥20,000</strong></div>
-                  <div class="option-row"><span>口のX</span><strong>¥2,500</strong></div>
-                  <div class="option-row"><span>ほっぺぷく</span><strong>¥2,500</strong></div>
-                  <div class="option-row"><span>もぐもぐ</span><strong>¥2,500</strong></div>
-                  <div class="option-row"><span>アヒル口</span><strong>¥2,500</strong></div>
-                  <div class="option-row"><span>舌出し</span><strong>¥8,000</strong></div>
-                  <div class="option-row"><span>ガチ恋距離</span><strong>¥30,000</strong></div>
-                  <div class="option-row"><span>マイクロリップシンク用設定</span><strong>¥10,000</strong></div>
-                  <div class="option-row"><span>髪型差分</span><strong>¥15,000～</strong></div>
-                  <div class="option-row"><span>腕差分</span><strong>¥15,000～</strong></div>
-                  <div class="option-row"><span>上着や衣装の着脱</span><strong>¥10,000～</strong></div>
-                </div>
-              </article>
-            </div>
-            <div class="illustration-price-section">
-              <article class="price-card illustration-price-card"><span class="num">ILLUSTRATION</span><h3>全身イラスト</h3>
-                <div class="price-list">
-                  <div class="price-row"><span>リテイクなし・おまかせ</span><strong>¥15,000</strong></div>
-                  <div class="price-row"><span>リテイクあり</span><strong>¥20,000</strong></div>
-                </div>
-              </article>
-              </div>
-            </div>
-          </div>
-        </div>        </div>
-      </div>
-    </section>
-
-    <section id="works" class="works">
-      <div class="wrap">
-        <div class="section-head"><h2>WORKS</h2></div>
-        <h3 style="color:#3f6e80;margin:0 0 18px">Live2D</h3>
-        <div class="live2d-work-grid">
-          <article class="live2d-work on-sale" data-gallery="assets/はろうぃんちゃん1.png" data-title="はろうぃんちゃん"><img src="assets/はろうぃんちゃん1.png" alt="はろうぃんちゃん"></article>
-          <article class="live2d-work commission" data-gallery="assets/ねり.png" data-title="ねり"><img src="assets/ねり.png" alt="ねり"></article>
-          <article class="live2d-work" data-gallery="assets/わたを.png" data-title="わたを"><img src="assets/わたを.png" alt="わたを"></article>
-          <article class="live2d-work sold-out" data-gallery="assets/ししゅうちゃん.png" data-title="完売しました"><img src="assets/ししゅうちゃん.png" alt="ししゅうちゃん"></article>
-          <article class="live2d-work commission" data-gallery="assets/みやせさま.png" data-title="白群みやせ"><img src="assets/みやせさま.png" alt="白群みやせ"></article>
-          <article class="live2d-work coming-soon" data-gallery="assets/つきしろさまHPかみんぐすーん.png" data-title="つきしろ"><img src="assets/つきしろさまHPかみんぐすーん.png" alt="つきしろさま"></article>
-          <article class="live2d-work coming-soon" data-gallery="assets/姫愛さまHPかみんぐすーん.png" data-title="姫愛"><img src="assets/姫愛さまHPかみんぐすーん.png" alt="姫愛さま"></article>
-        </div>
-        <div class="works-movie" style="margin-top:58px">
-          <h3 style="color:#3f6e80;margin:0 0 18px">MOVIE</h3>
-          <article class="movie-card" style="max-width:760px;overflow:hidden;background:#fffdf8;border:1px solid #fff;border-radius:22px;box-shadow:0 12px 28px rgba(65,105,125,.08)">
-            <video controls playsinline preload="metadata" style="display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#eaf3f6">
-              <source src="videos/shishu-showcase.mp4" type="video/mp4">
-              お使いのブラウザは動画再生に対応していません。
-            </video>
-            <div style="padding:17px 20px 20px">
-              <h4 style="font-size:1.05rem;margin:0 0 4px">刺繍ちゃん｜Live2D Model Showcase</h4>
-              <p style="font-size:.82rem;color:#71858c;margin:0">表情の変化や髪の揺れなど、Live2Dモデルの動作をご覧いただけます。</p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-
-    <section id="about" class="about-section">
-      <div class="wrap about">
-        <div class="about-heading">
-          <span class="about-kicker">ABOUT WATAWO</span>
-          <h2>わたをについて</h2>
-          <p>ILLUSTRATOR / LIVE2D CREATOR</p>
-        </div>
-        <div class="about-panel">
-          <div class="about-profile">
-            <div class="about-copy">
-              <span class="about-label">PROFILE</span>
-              <h3>丁寧に、かわいく、楽しく。</h3>
-              <p>フリーランスのイラストレーター・Live2Dクリエイターとして活動しています。</p>
-              <p>Live2D制作歴は3年。CLIP STUDIO PAINTを使用し、キャラクターのイラスト制作からLive2Dモデリングまで一貫して制作しています。</p>
-              <p>キャラクターの魅力や個性を大切に、イラストから動きまで丁寧に形にしています。</p>
-            </div>
-          </div>
-          <div class="about-likes">
-            <div class="about-likes-copy">
-              <span class="about-label">A FEW OF MY FAVORITES</span>
-              <h3>すきなもの</h3>
-              <ul class="about-like-list">
-                <li>猫・猫・猫</li>
-                <li>コーヒー</li>
-                <li>紫色</li>
-                <li>青色</li>
-                <li>ちょっと不気味でダークなもの</li>
-                <li>ホラーゲーム</li>
-              </ul>
-            </div>
-            <img class="about-cat-decoration" src="data:image/webp;base64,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" alt="" aria-hidden="true">
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="contact" class="contact">
-      <div class="wrap">
-        <div class="eyebrow">CONTACT</div>
-        <h2>ご依頼・ご相談はこちら</h2>
-        <p>初めてのご依頼でも、ヒアリングから丁寧に対応します。</p>
-        <p>予算が足りない、どういう流れで進むのかわからない、<br>気になったことは、柔軟に対応できますのでお気軽にご連絡ください。</p>
-        <p class="contact-method"><strong>お問い合わせはXのDMからどうぞ。</strong></p>
-        <div class="contact-links">
-          <a class="btn alt" href="https://x.com/watawo_2026" target="_blank" rel="noopener noreferrer">XのDMでお問い合わせ</a>
-        </div>
-      </div>
-    </section>
-  </main>
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="作品拡大表示">
-    <button class="lightbox-close" id="lightboxClose" aria-label="閉じる">×</button>
-    <img id="lightboxImage" src="" alt="">
-    <div class="lightbox-caption" id="lightboxCaption"></div>
-    <div class="lightbox-hint">画像をクリックすると閉じます</div>
+<body id="home">
+<header class="nav"><div class="nav-inner">
+<a href="#home" class="brand" aria-label="わたを ホーム">WATAWO<small>ILLUSTRATION & LIVE2D</small></a>
+<button class="menu" type="button" aria-controls="navlinks" aria-expanded="false">MENU</button>
+<nav class="navlinks" id="navlinks" aria-label="メインナビゲーション"><a href="#works">WORKS</a><a href="#commission">COMMISSION</a><a href="#status">SCHEDULE</a><a href="#guide">GUIDE</a><a href="#about">ABOUT</a><a href="#contact" class="nav-contact">CONTACT</a></nav>
+</div></header>
+<main>
+<section class="hero" aria-label="トップ">
+<div class="wrap"><div class="hero-layout">
+<div class="hero-copy"><p class="kicker">ILLUSTRATOR / LIVE2D CREATOR</p><h1>わたを</h1><p class="en">WATAWO</p><p class="lead">かわいいを、<br>一緒につくりたい。</p><div class="buttons"><a class="btn primary" href="#works">作品を見る</a><a class="btn secondary" href="#commission">ご依頼について</a></div><div class="hero-links"><a href="https://x.com/watawo_2026" target="_blank" rel="noopener noreferrer">X</a><a href="https://www.youtube.com/@watawo-%E3%82%8F%E3%81%9F%E3%82%92" target="_blank" rel="noopener noreferrer">YouTube</a><a href="https://watawo.fanbox.cc/" target="_blank" rel="noopener noreferrer">FANBOX</a><a href="https://tsunagu.cloud/users/formplsu" target="_blank" rel="noopener noreferrer">つなぐ</a><a href="https://nizima.com/Profile/590013" target="_blank" rel="noopener noreferrer">nizima</a></div></div>
+<div class="hero-art"><img src="assets/hero.png" alt="わたをのメインビジュアル" fetchpriority="high"></div>
+</div><div class="notice"><em>受付状況</em><strong>2027年6月着手分よりご相談受付中</strong><a href="#status">スケジュールを確認</a></div></div>
+</section>
+<section id="works" class="works"><div class="wrap"><div class="section-head"><div><p class="kicker">制作実績</p><h2>WORKS</h2></div><p>Live2D / Character Design</p></div>
+<div class="work-grid">
+<button class="work" data-title="はろうぃんちゃん"><div class="work-img"><img src="assets/はろうぃんちゃん1.png" alt="はろうぃんちゃん" loading="lazy"></div><div class="work-meta"><strong>はろうぃんちゃん</strong><span class="tag sale">販売中</span></div></button>
+<button class="work" data-title="ねり"><div class="work-img"><img src="assets/ねり.png" alt="ねり" loading="lazy"></div><div class="work-meta"><strong>ねり</strong><span class="tag">Commission</span></div></button>
+<button class="work" data-title="わたを"><div class="work-img"><img src="assets/わたを.png" alt="わたを" loading="lazy"></div><div class="work-meta"><strong>わたを</strong><span class="tag">Live2D</span></div></button>
+<button class="work" data-title="ししゅうちゃん"><div class="work-img"><img src="assets/ししゅうちゃん.png" alt="ししゅうちゃん" loading="lazy"></div><div class="work-meta"><strong>ししゅうちゃん</strong><span class="tag">完売しました</span></div></button>
+<button class="work" data-title="白群みやせ"><div class="work-img"><img src="assets/みやせさま.png" alt="白群みやせ" loading="lazy"></div><div class="work-meta"><strong>白群みやせ</strong><span class="tag">Commission</span></div></button>
+<button class="work" data-title="つきしろさま"><div class="work-img"><img src="assets/つきしろさまHPかみんぐすーん.png" alt="つきしろさま" loading="lazy"></div><div class="work-meta"><strong>つきしろさま</strong><span class="tag">Coming soon</span></div></button>
+<button class="work" data-title="姫愛さま"><div class="work-img"><img src="assets/姫愛さまHPかみんぐすーん.png" alt="姫愛さま" loading="lazy"></div><div class="work-meta"><strong>姫愛さま</strong><span class="tag">Coming soon</span></div></button>
+</div>
+<article class="movie"><video controls playsinline preload="none" poster="assets/ししゅうちゃん.png"><source src="videos/shishu-showcase.mp4" type="video/mp4">お使いのブラウザは動画再生に対応していません。</video><div><p class="kicker">MOVIE</p><h3>刺繍ちゃん<br>Live2D Model Showcase</h3><p>表情の変化や髪の揺れなど、Live2Dモデルの動作をご覧いただけます。</p></div></article>
+</div></section>
+<section class="commission" id="commission"><div class="wrap"><div class="section-head"><div><p class="kicker">制作プラン・料金</p><h2>COMMISSION</h2></div><a class="btn secondary" href="#estimate">簡易見積もりを試す</a></div>
+<div class="lineup"><img src="assets/横並び.png" alt="VTuberモデル制作実績のキャラクター一覧" loading="lazy"></div>
+<div class="prices">
+<article class="price-card featured"><p class="kicker">FULL PRODUCTION</p><h3>VTuberモデル一括制作</h3><p>キャラクターデザイン・イラスト制作・パーツ分け・モデリング・納品後の設定サポート込み。</p><div class="price-row"><span>上半身モデル</span><strong>¥190,000 <small>（税込）</small></strong></div><div class="price-row"><span>全身モデル</span><strong>¥230,000 <small>（税込）</small></strong></div><a class="btn primary" href="#contact">一括制作を相談</a></article>
+<article class="price-card"><p class="kicker">PARTS ILLUSTRATION</p><h3>パーツ分けイラストのみ</h3><p>VTuberモデル用のパーツ分けイラスト。信頼できるモデラーさまをご紹介することも可能です。</p><div class="price-row"><span>VTuberモデル用パーツ分け</span><strong>¥100,000〜</strong></div><a class="btn secondary" href="#contact">イラスト制作を相談</a></article>
+<article class="price-card"><p class="kicker">ILLUSTRATION</p><h3>全身イラスト</h3><div class="price-row"><span>リテイクなし・おまかせ</span><strong>¥15,000</strong></div><div class="price-row"><span>リテイクあり</span><strong>¥20,000</strong></div><a class="btn secondary" href="#contact">イラストを相談</a></article>
+</div>
+<div class="detail-panel"><details open><summary>基本料金に含まれる動作・内容</summary><ul><li>目の開閉</li><li>笑顔の目・ジト目</li><li>目玉の上下左右</li><li>眉の上下</li><li>瞳・瞳ハイライトの揺れ</li><li>口の開閉／あいうえお・んの動き</li><li>呼吸</li><li>体・髪・胸の揺れ（縦揺れ時にふわっとなる動き込み）</li><li>服・装飾品の揺れ</li><li>照れ・青ざめ</li><li>顔の上下左右（XYZ軸）</li><li>体の上下左右（XYZ軸）</li></ul><p>※デザインや衣装の複雑さ、追加仕様によって別途お見積もりとなる場合があります。</p></details>
+<details><summary>追加オプション料金一覧（13項目）</summary><div class="option-list">
+<div class="option-row"><span>追加表情差分（切り替えのみ）</span><strong>¥2,000</strong></div><div class="option-row"><span>追加表情差分（アニメーション）</span><strong>¥3,000</strong></div><div class="option-row"><span>ケモミミ・しっぽ</span><strong>¥20,000</strong></div><div class="option-row"><span>口のX</span><strong>¥2,500</strong></div><div class="option-row"><span>ほっぺぷく</span><strong>¥2,500</strong></div><div class="option-row"><span>もぐもぐ</span><strong>¥2,500</strong></div><div class="option-row"><span>アヒル口</span><strong>¥2,500</strong></div><div class="option-row"><span>舌出し</span><strong>¥8,000</strong></div><div class="option-row"><span>ガチ恋距離</span><strong>¥30,000</strong></div><div class="option-row"><span>マイクロリップシンク用設定</span><strong>¥10,000</strong></div><div class="option-row"><span>髪型差分</span><strong>¥15,000〜</strong></div><div class="option-row"><span>腕差分</span><strong>¥15,000〜</strong></div><div class="option-row"><span>上着や衣装の着脱</span><strong>¥10,000〜</strong></div>
+</div></details></div>
+<div class="payment"><div><strong>最大10回まで分割払い可能</strong><small>利息や特別な手数料はかかりません。</small></div><p>着手時期は制作スケジュールにより変動いたします。分割回数についてはご希望に添えない場合がございます。納品は、ご依頼料金の全額お支払い確認後となります。</p></div>
+<div id="estimate" class="estimate">
+  <div class="estimate-header"><div><p class="kicker">QUICK ESTIMATE</p><h3>簡易見積もりシミュレーター</h3></div><p>ご希望のプランとオプションを選ぶと、制作料金の目安を確認できます。</p></div>
+  <div class="estimate-grid">
+    <form class="estimate-form" id="estimate-form">
+      <fieldset><legend>制作プラン</legend>
+        <select class="estimate-select" id="estimate-plan" aria-label="制作プラン">
+          <option value="full">全身 Live2Dモデル一括制作 ｜ ¥230,000</option>
+          <option value="half">上半身 Live2Dモデル一括制作 ｜ ¥190,000</option>
+          <option value="parts">パーツ分けイラストのみ ｜ ¥100,000〜</option>
+          <option value="illust-simple">全身イラスト（おまかせ）｜ ¥15,000</option>
+          <option value="illust-revise">全身イラスト（リテイクあり）｜ ¥20,000</option>
+        </select>
+      </fieldset>
+      <fieldset id="estimate-option-field"><legend>追加オプション</legend>
+        <div class="estimate-choices" id="estimate-choices"></div>
+        <p class="estimate-note">複数ある表情・髪型・衣装などの差分は点数を入力できます。「〜」の料金は最低金額で計算します。</p>
+      </fieldset>
+      <p class="estimate-note" id="estimate-other-note" hidden>一括制作以外の追加仕様・商用利用料等は、個別のお見積もりにてご相談ください。</p>
+      <fieldset id="estimate-payment-field"><legend>お支払い回数</legend>
+        <select class="estimate-select" id="estimate-installments" aria-label="お支払い回数"><option value="1">一括払い（1回）</option><option value="2">2回払い</option><option value="3">3回払い</option><option value="4">4回払い</option><option value="5">5回払い</option><option value="6">6回払い</option><option value="7">7回払い</option><option value="8">8回払い</option><option value="9">9回払い</option><option value="10">10回払い</option></select>
+        <p class="estimate-note">分割回数・お支払い日はご相談のうえ決定します。</p>
+      </fieldset>
+      <button class="estimate-reset" type="reset">選択内容をリセット</button>
+    </form>
+    <aside class="estimate-summary" aria-label="概算見積もり結果">
+      <p class="estimate-total-label">概算合計</p>
+      <output class="estimate-total" id="estimate-total" for="estimate-plan estimate-installments" aria-live="polite">¥230,000</output>
+      <p class="estimate-note" id="estimate-min-note" hidden>最低料金で計算しています。</p>
+      <ul class="estimate-breakdown" id="estimate-breakdown"></ul>
+      <div class="estimate-split" id="estimate-split" hidden></div>
+      <p class="estimate-note">掲載料金をそのまま加算した参考金額です。追加費用や税の扱いは正式なお見積もりでご案内します。</p>
+      <div class="estimate-actions"><button type="button" class="btn secondary" id="estimate-copy">見積もり内容をコピー</button><a class="btn primary" href="#contact">この内容でご相談</a></div>
+      <p class="estimate-copy-help" id="estimate-copy-status" role="status"></p>
+    </aside>
   </div>
+</div>
 
-  <footer>© WATAWO</footer>
+</div></section>
+<section id="status"><div class="wrap"><div class="section-head"><div><p class="kicker">受付状況</p><h2>SCHEDULE</h2></div><p>2027年 着手時期</p></div><div class="schedule-layout"><div class="schedule-copy"><h3>6月着手分より<br>ご相談いただけます。</h3><p>2027年5月までの着手枠は受付を停止しております。着手時期は目安です。</p><p>1ヶ月から2ヶ月前のご相談をお願いします。ご希望の内容や制作状況によりスケジュールを調整いたします。</p><a href="#contact" class="btn secondary">スケジュールを相談</a></div><div class="months" aria-label="2027年1月から6月の受付状況"><div class="month"><strong>1月</strong><span>× 受付停止</span></div><div class="month"><strong>2月</strong><span>× 受付停止</span></div><div class="month"><strong>3月</strong><span>× 受付停止</span></div><div class="month"><strong>4月</strong><span>× 受付停止</span></div><div class="month"><strong>5月</strong><span>× 受付停止</span></div><div class="month available"><strong>6月</strong><span>○ 受付中</span></div></div></div></div></section>
+<section class="guide" id="guide"><div class="wrap"><div class="section-head"><div><p class="kicker">制作の流れ</p><h2>GUIDE</h2></div><p>初めてのご依頼でもお気軽にご相談ください。</p></div><div class="flow"><div><h3>01 ご相談</h3><p>ご希望の制作内容・予算・納期をヒアリング。</p></div><div><h3>02 お見積もり</h3><p>制作内容、費用、スケジュール、お支払い方法の確認。</p></div><div><h3>03 制作</h3><p>各工程のご確認をいただきながら制作を進めます。</p></div><div><h3>04 納品</h3><p>全額のお支払い確認後、完成データを納品します。</p></div></div><p class="guide-note">ご利用範囲・修正・キャンセルなどの詳細は、ご依頼時の契約内容をご確認ください。</p></div></section>
+<section id="about"><div class="wrap"><div class="section-head"><div><p class="kicker">プロフィール</p><h2>ABOUT</h2></div></div><div class="about-layout"><div class="about-art"><img src="assets/わたを.png" alt="わたをのLive2Dモデル" loading="lazy"></div><div class="about-copy"><p class="kicker">WATAWO / ILLUSTRATOR & LIVE2D CREATOR</p><h3>丁寧に、かわいく、楽しく。</h3><p>フリーランスのイラストレーター・Live2Dクリエイターとして活動しています。</p><p>Live2D制作歴は3年。CLIP STUDIO PAINTを使用し、キャラクターのイラスト制作からLive2Dモデリングまで一貫して制作しています。</p><p>キャラクターの魅力や個性を大切に、イラストから動きまで丁寧に形にしています。</p><div class="likes" aria-label="すきなもの"><span>猫・猫・猫</span><span>コーヒー</span><span>紫色</span><span>青色</span><span>ちょっと不気味でダークなもの</span><span>ホラーゲーム</span></div></div></div></div></section>
+<section class="contact" id="contact"><div class="wrap contact-layout"><div><p class="kicker" style="color:#b4d7e0">お問い合わせ</p><h2>CONTACT</h2><h3>ご依頼・ご相談はこちら</h3></div><div><p>初めてのご依頼でも、ヒアリングから丁寧に対応します。ご予算や制作の流れなど、気になることはお気軽にご連絡ください。</p><a class="btn" href="https://x.com/watawo_2026" target="_blank" rel="noopener noreferrer">XのDMでお問い合わせ</a><div class="hero-links"><a href="https://www.youtube.com/@watawo-%E3%82%8F%E3%81%9F%E3%82%92" target="_blank" rel="noopener noreferrer">YouTube</a><a href="https://watawo.fanbox.cc/" target="_blank" rel="noopener noreferrer">FANBOX</a><a href="https://tsunagu.cloud/users/formplsu" target="_blank" rel="noopener noreferrer">つなぐ</a><a href="https://nizima.com/Profile/590013" target="_blank" rel="noopener noreferrer">nizima</a></div></div></div></section>
+</main>
+<footer class="footer"><div class="wrap"><span>© WATAWO</span><a href="#home">ページトップへ</a></div></footer>
+<dialog class="lightbox" id="lightbox" aria-label="作品拡大表示"><button class="close" aria-label="閉じる">閉じる ×</button><img alt=""><p></p></dialog>
+<script>
+const remote='https://watawo-hp.pages.dev/';
+if(location.hostname!=='watawo-hp.pages.dev'){document.querySelectorAll('img[src^="assets/"],video source[src^="videos/"],video[poster^="assets/"]').forEach(el=>{for(const attr of ['src','poster']){const value=el.getAttribute(attr);if(value&&/^(assets|videos)\//.test(value))el.setAttribute(attr,new URL(value,remote).href)}})}
+const menu=document.querySelector('.menu'),nav=document.querySelector('.navlinks');
+function closeMenu(){nav.classList.remove('open');menu.setAttribute('aria-expanded','false')}
+menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open))});
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
+const dialog=document.querySelector('#lightbox'),large=dialog.querySelector('img'),caption=dialog.querySelector('p');let lastWork;
+document.querySelectorAll('.work').forEach(work=>work.addEventListener('click',()=>{lastWork=work;const image=work.querySelector('img');large.src=image.currentSrc||image.src;large.alt=image.alt;caption.textContent=work.dataset.title;dialog.showModal()}));
+dialog.querySelector('.close').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog||e.target===large)dialog.close()});dialog.addEventListener('close',()=>{large.removeAttribute('src');lastWork?.focus()});
 
-  <script>
-    const heroBubble = document.getElementById('heroBubble');
-    const logoMessages = [
-      '今日もかわいいをつくってるよ〜！',
-      'ご依頼、いつでも相談してね！',
-      'Live2D、楽し〜い！',
-      'アイス食べたい……。',
-      'かわいいは正義！',
-      'あ～、宝くじで３億当たんないかなぁ',
-      'キャラクターデザインがすきです。',
-      '見つけてくれてありがとう！',
-      '今日もいっぱい描くぞ〜！',
-      '気になることがあったらお気軽にどうぞ！',
-      '実は、、、ね',
-      '見つけてくれてありがとう'
-    ];
-    document.querySelector('.hero-art').addEventListener('mouseenter', () => { heroBubble.textContent = logoMessages[Math.floor(Math.random() * logoMessages.length)]; });
+// 料金表と同じ掲載金額を使用する。〜は最低料金として表示。
+const estimatePlans = {
+ full:{label:'全身 Live2Dモデル一括制作',price:230000,options:true,installments:true,min:false},
+ half:{label:'上半身 Live2Dモデル一括制作',price:190000,options:true,installments:true,min:false},
+ parts:{label:'パーツ分けイラストのみ',price:100000,options:false,installments:true,min:true},
+ 'illust-simple':{label:'全身イラスト（おまかせ）',price:15000,options:false,installments:false,min:false},
+ 'illust-revise':{label:'全身イラスト（リテイクあり）',price:20000,options:false,installments:false,min:false}
+};
+const estimateOptions=[
+ {label:'追加表情差分（切り替えのみ）',price:2000,count:true},
+ {label:'追加表情差分（アニメーション）',price:3000,count:true},
+ {label:'ケモミミ・しっぽ',price:20000},
+ {label:'口のX',price:2500},
+ {label:'ほっぺぷく',price:2500},
+ {label:'もぐもぐ',price:2500},
+ {label:'アヒル口',price:2500},
+ {label:'舌出し',price:8000},
+ {label:'ガチ恋距離',price:30000},
+ {label:'マイクロリップシンク用設定',price:10000},
+ {label:'髪型差分',price:15000,count:true,min:true},
+ {label:'腕差分',price:15000,count:true,min:true},
+ {label:'上着や衣装の着脱',price:10000,count:true,min:true}
+];
+const estimateCurrency = value => '¥'+Number(value).toLocaleString('ja-JP');
+function calculateEstimate(planKey, counts, requestedInstallments) {
+ const plan=estimatePlans[planKey]||estimatePlans.full;
+ const lines=[{label:plan.label,price:plan.price,min:plan.min}];
+ if(plan.options) estimateOptions.forEach((item,i)=>{
+  const count=Math.max(0,Math.min(item.count?99:1,Math.floor(Number(counts[i])||0)));
+  if(count) lines.push({label:item.label+(count>1?' × '+count:''),price:item.price*count,min:!!item.min});
+ });
+ const total=lines.reduce((sum,line)=>sum+line.price,0);
+ const installments=plan.installments?Math.max(1,Math.min(10,Math.floor(Number(requestedInstallments)||1))):1;
+ const regular=Math.floor(total/installments), final=total-regular*(installments-1);
+ return {lines,total,installments,regular,final,min:lines.some(line=>line.min)};
+}
+const estimateForm=document.querySelector('#estimate-form'),estimatePlan=document.querySelector('#estimate-plan'),estimateInstallments=document.querySelector('#estimate-installments');
+const estimateChoices=document.querySelector('#estimate-choices'),estimateOptionField=document.querySelector('#estimate-option-field'),estimatePaymentField=document.querySelector('#estimate-payment-field');
+const estimateTotal=document.querySelector('#estimate-total'),estimateBreakdown=document.querySelector('#estimate-breakdown'),estimateSplit=document.querySelector('#estimate-split'),estimateCopyStatus=document.querySelector('#estimate-copy-status');
+estimateOptions.forEach((item,index)=>{
+ const label=document.createElement('label');label.className='estimate-option';
+ const text=document.createElement('span');text.textContent=item.label;
+ const amount=document.createElement('small');amount.textContent=estimateCurrency(item.price)+(item.min?'〜':'')+(item.count?' / 点':'');text.append(amount);
+ const input=document.createElement('input');input.type=item.count?'number':'checkbox';input.dataset.index=String(index);
+ input.setAttribute('aria-label',item.label+(item.count?'の点数':'を追加'));
+ if(item.count){input.min='0';input.max='99';input.step='1';input.value='0';input.defaultValue='0';input.inputMode='numeric'}
+ label.append(text,input);estimateChoices.append(label);
+});
+function estimateState(){
+ const counts=Array.from(estimateChoices.querySelectorAll('input'),input=>input.type==='checkbox'?(input.checked?1:0):input.value);
+ return calculateEstimate(estimatePlan.value,counts,estimateInstallments.value);
+}
+function renderEstimate(){
+ const plan=estimatePlans[estimatePlan.value],result=estimateState();
+ estimateOptionField.hidden=!plan.options;estimateOptionField.disabled=!plan.options;
+ estimatePaymentField.hidden=!plan.installments;estimatePaymentField.disabled=!plan.installments;
+ document.querySelector('#estimate-other-note').hidden=plan.options;
+ estimateTotal.textContent=estimateCurrency(result.total)+(result.min?'〜':'');
+ document.querySelector('#estimate-min-note').hidden=!result.min;
+ estimateBreakdown.replaceChildren(...result.lines.map(line=>{
+  const li=document.createElement('li'),name=document.createElement('span'),price=document.createElement('strong');
+  name.textContent=line.label;price.textContent=estimateCurrency(line.price)+(line.min?'〜':'');li.append(name,price);return li;
+ }));
+ estimateSplit.hidden=result.installments===1;
+ estimateSplit.replaceChildren();
+ if(result.installments>1){
+  const heading=document.createElement('span'),amount=document.createElement('strong');
+  heading.textContent=result.installments+'回払いの目安';
+  amount.textContent='月々 '+estimateCurrency(result.regular)+(result.min?'〜':'');
+  estimateSplit.append(heading,amount);
+  if(result.final!==result.regular){
+   const detail=document.createElement('span');detail.textContent='最終回 '+estimateCurrency(result.final)+(result.min?'〜':'')+'（端数調整）';estimateSplit.append(detail);
+  }
+ }
+ estimateCopyStatus.textContent='';
+}
+estimateForm.addEventListener('input',renderEstimate);
+estimateForm.addEventListener('change',event=>{
+ const input=event.target;if(input.type==='number'){input.value=String(Math.max(0,Math.min(99,Math.floor(Number(input.value)||0))))};renderEstimate()
+});
+estimateForm.addEventListener('reset',()=>queueMicrotask(renderEstimate));
+estimateForm.addEventListener('submit',event=>event.preventDefault());
+document.querySelector('#estimate-copy').addEventListener('click',async()=>{
+ const result=estimateState(),suffix=result.min?'〜':'';
+ const lines=['【簡易見積もり】',...result.lines.map(line=>'・'+line.label+'：'+estimateCurrency(line.price)+(line.min?'〜':'')),'概算合計：'+estimateCurrency(result.total)+suffix];
+ if(result.installments>1){lines.push('希望お支払い回数：'+result.installments+'回','月々の目安：'+estimateCurrency(result.regular)+suffix);if(result.final!==result.regular)lines.push('最終回：'+estimateCurrency(result.final)+suffix)}else lines.push('希望お支払い回数：1回');
+ lines.push('※正式なお見積もりは、制作内容の確認後にご案内します。');
+ const contents=lines.join('\n');
+ try{await navigator.clipboard.writeText(contents);estimateCopyStatus.textContent='見積もり内容をコピーしました。'}
+ catch{
+  const area=document.createElement('textarea');area.value=contents;area.setAttribute('aria-label','見積もり内容');area.readOnly=true;area.style.cssText='display:block;width:100%;min-height:160px;margin-top:8px;font:inherit;font-size:.85rem';estimateCopyStatus.replaceChildren(document.createTextNode('下の見積もり内容を選択してコピーしてください。'),area);area.focus();area.select();
+ }
+});
+renderEstimate();
 
-    const lightbox = document.getElementById('lightbox');
-    const lightboxImage = document.getElementById('lightboxImage');
-    const lightboxClose = document.getElementById('lightboxClose');
-    const lightboxCaption = document.getElementById('lightboxCaption');
-
-    document.querySelectorAll('.live2d-work').forEach(card => {
-      card.addEventListener('click', () => {
-        const image = card.querySelector('img');
-        lightboxImage.src = image.src;
-        lightboxImage.alt = image.alt;
-        const title = card.dataset.title;
-        lightboxCaption.innerHTML = title === '白群みやせ'
-          ? `<span>白群みやせ</span> <a href="https://abs.twimg.com/emoji/v2/svg/1f408-200d-2b1b.svg" target="_blank" rel="noopener noreferrer">🐈‍⬛</a><a href="https://abs.twimg.com/emoji/v2/svg/26d3.svg" target="_blank" rel="noopener noreferrer">⛓️</a><a href="https://abs.twimg.com/emoji/v2/svg/1f98b.svg" target="_blank" rel="noopener noreferrer">🦋</a> <span>さま</span>`
-          : title ? `<span>${title}</span>` : '';
-        lightbox.classList.add('is-open');
-        document.body.style.overflow = 'hidden';
-      });
-    });
-
-    function closeLightbox() {
-      lightbox.classList.remove('is-open');
-      document.body.style.overflow = '';
-      lightboxImage.src = '';
-      lightboxCaption.innerHTML = '';
-    }
-
-    lightboxClose.addEventListener('click', closeLightbox);
-    lightbox.addEventListener('click', e => {
-      if (e.target === lightbox || e.target === lightboxImage) closeLightbox();
-    });
-    document.addEventListener('keydown', e => {
-      if (e.key === 'Escape') closeLightbox();
-    });
-  </script>
-</body>
-</html>
+</script>
+</body></html>
