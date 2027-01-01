@@ -107,7 +107,7 @@
 <section class="commission" id="commission"><div class="wrap"><div class="section-head"><div><p class="kicker">制作プラン・料金</p><h2>COMMISSION</h2></div><a class="btn secondary" href="#estimate">簡易見積もりを試す</a></div>
 <div class="lineup"><img src="assets/横並び.png" alt="VTuberモデル制作実績のキャラクター一覧" loading="lazy"></div>
 <div class="prices">
-<article class="price-card featured"><p class="kicker">FULL PRODUCTION</p><h3>VTuberモデル一括制作</h3><p>キャラクターデザイン・イラスト制作・パーツ分け・モデリング・納品後の設定サポート込み。</p><div class="price-row"><span>上半身モデル</span><strong>¥190,000 <small>（税込）</small></strong></div><div class="price-row"><span>全身モデル</span><strong>¥230,000 <small>（税込）</small></strong></div><a class="btn primary" href="#contact">一括制作を相談</a></article>
+<article class="price-card featured"><p class="kicker">FULL PRODUCTION</p><h3>VTuberモデル一括制作</h3><p>キャラクターデザイン・イラスト制作・パーツ分け・モデリング・商用利用料・納品後の設定サポート込み。</p><div class="price-row"><span>上半身モデル</span><strong>¥190,000 <small>（税込）</small></strong></div><div class="price-row"><span>全身モデル</span><strong>¥230,000 <small>（税込）</small></strong></div><a class="btn primary" href="#contact">一括制作を相談</a></article>
 <article class="price-card"><p class="kicker">PARTS ILLUSTRATION</p><h3>パーツ分けイラストのみ</h3><p>VTuberモデル用のパーツ分けイラスト。信頼できるモデラーさまをご紹介することも可能です。</p><div class="price-row"><span>VTuberモデル用パーツ分け（目安）</span><strong>¥100,000〜</strong></div><p>パーツ分けのみの場合は、個別にお見積もりをご相談ください。</p><a class="btn secondary" href="#contact">お見積もりを相談</a></article>
 <article class="price-card"><p class="kicker">ILLUSTRATION</p><h3>全身イラスト</h3><div class="price-row"><span>おまかせ・リテイクなし</span><strong>¥15,000</strong><p style="margin:6px 0 0">構図などをおまかせいただくプランです。リテイクはありません。</p></div><div class="price-row"><span>リテイクあり</span><strong>¥20,000</strong><p style="margin:6px 0 0">ご希望を伺い、やり取りをしながら制作する通常プランです。</p></div><a class="btn secondary" href="#contact">イラストを相談</a></article>
 </div>
@@ -122,8 +122,8 @@
     <form class="estimate-form" id="estimate-form">
       <fieldset><legend>制作プラン</legend>
         <select class="estimate-select" id="estimate-plan" aria-label="制作プラン">
-          <option value="full">全身 Live2Dモデル一括制作 ｜ ¥230,000</option>
-          <option value="half">上半身 Live2Dモデル一括制作 ｜ ¥190,000</option>
+          <option value="full">全身 Live2Dモデル一括制作 ｜ ¥230,000（税込・商用利用込）</option>
+          <option value="half">上半身 Live2Dモデル一括制作 ｜ ¥190,000（税込・商用利用込）</option>
           <option value="illust-simple">全身イラスト（おまかせ・リテイクなし）｜ ¥15,000</option>
           <option value="illust-revise">全身イラスト（リテイクあり）｜ ¥20,000</option>
         </select>
@@ -147,7 +147,7 @@
       <p class="estimate-note" id="estimate-min-note" hidden>最低料金で計算しています。</p>
       <ul class="estimate-breakdown" id="estimate-breakdown"></ul>
       <div class="estimate-split" id="estimate-split" hidden></div>
-      <p class="estimate-note">掲載料金をそのまま加算した参考金額です。追加費用や税の扱いは正式なお見積もりでご案内します。</p>
+      <p class="estimate-note" id="estimate-price-note">一括制作料金は税込・商用利用料込みです。表示金額は概算のため、正式なお見積もりはご相談後にご案内します。</p>
       <div class="estimate-actions"><button type="button" class="btn secondary" id="estimate-copy">見積もり内容をコピー</button><a class="btn primary" href="#contact">この内容でご相談</a></div>
       <p class="estimate-note">コピーした見積もり内容は、XのDMに貼り付けてご相談いただけます。</p>
       <p class="estimate-copy-help" id="estimate-copy-status" role="status"></p>
@@ -326,6 +326,7 @@ function renderEstimate(){
  estimateIllustrationField.hidden=!plan.illustration;estimateIllustrationField.disabled=!plan.illustration;
  estimatePaymentField.hidden=!plan.installments;estimatePaymentField.disabled=!plan.installments;
  document.querySelector('#estimate-other-note').hidden=plan.options;
+ document.querySelector('#estimate-price-note').textContent=plan.options?'一括制作料金は税込・商用利用料込みです。表示金額は概算のため、正式なお見積もりはご相談後にご案内します。':'掲載料金をそのまま加算した参考金額です。追加費用や税の扱いは正式なお見積もりでご案内します。';
  estimateTotal.textContent=estimateCurrency(result.total)+(result.min?'〜':'');
  document.querySelector('#estimate-min-note').hidden=!result.min;
  estimateBreakdown.replaceChildren(...result.lines.map(line=>{
@@ -355,6 +356,7 @@ document.querySelector('#estimate-copy').addEventListener('click',async()=>{
  const result=estimateState(),suffix=result.min?'〜':'';
  const lines=['【簡易見積もり】',...result.lines.map(line=>'・'+line.label+'：'+estimateCurrency(line.price)+(line.min?'〜':'')),'概算合計：'+estimateCurrency(result.total)+suffix];
  if(result.installments>1){lines.push('希望お支払い回数：'+result.installments+'回','月々の目安：'+estimateCurrency(result.regular)+suffix);if(result.final!==result.regular)lines.push('最終回：'+estimateCurrency(result.final)+suffix)}else lines.push('希望お支払い回数：1回');
+ if(estimatePlans[estimatePlan.value].options)lines.push('※一括制作料金は税込・商用利用料込みです。');
  lines.push('※正式なお見積もりは、制作内容の確認後にご案内します。');
  const contents=lines.join('\n');
  try{await navigator.clipboard.writeText(contents);estimateCopyStatus.textContent='見積もり内容をコピーしました。XのDMに貼り付けてご利用ください。'}
