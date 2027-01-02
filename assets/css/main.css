@@ -251,3 +251,10 @@ main>section.contact{color:var(--ink);padding-bottom:26px}
 .likes span{font-size:.98rem;font-weight:900}
 @media(max-width:800px){.booking-card h3{font-size:1rem}.booking-date strong{font-size:clamp(2rem,8.5vw,2.95rem)}.booking-date span,.schedule-date span{font-size:.85rem}.schedule-date strong{font-size:clamp(2.75rem,10vw,4.3rem)}.estimate-header h3{font-size:clamp(1.35rem,5.5vw,1.9rem)}.estimate-summary .estimate-breakdown li{font-size:.9rem}}
 @media(max-width:360px){.booking-card h3{font-size:.92rem}.booking-date strong{font-size:1.95rem}.booking-date span{font-size:.76rem}}
+
+/* 受付状況カードの文字と日付を中央に揃える */
+.booking-card{align-items:center;text-align:center}
+.booking-card h3{width:100%;text-align:center}
+.booking-date{justify-content:center}
+.booking-open{align-self:center}
+@media(max-width:800px){.booking-card{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px}.booking-card h3{margin-bottom:3px}.booking-date{justify-content:center;margin:0}.booking-open{margin-top:4px;align-self:center}}
