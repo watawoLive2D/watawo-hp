@@ -242,6 +242,24 @@ main>section.contact{color:var(--ink);padding-bottom:26px}
 .estimate-summary .btn.secondary{color:var(--ink);background:#fff;border-color:#fff}
 .work-img,.about-art{background:var(--pop-pink)}
 .booking-card h3,.booking-date strong,.booking-date span,.schedule-date strong,.schedule-date span,.estimate-header h3,.estimate-header .kicker,.estimate-header p:last-child,.estimate-total,.estimate-total-label,.estimate-summary .estimate-breakdown,.estimate-summary .estimate-note,.estimate-summary .estimate-copy-help,.movie h3,.movie p,.likes span{text-shadow:0 1px 1px #923b54,0 0 2px #923b54}
+
+/* ピンクの面は角ゴシックの太め・大きめの文字に統一 */
+.booking-card,.schedule-date,.estimate-header,.estimate-summary,.movie,.likes span{font-family:"Arial Black","Hiragino Kaku Gothic StdN","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;font-weight:800;letter-spacing:.015em}
+.booking-card h3{font-size:clamp(1.06rem,1.6vw,1.24rem);font-weight:900;line-height:1.42}
+.booking-date strong{font-size:clamp(2.85rem,5.2vw,4.5rem);font-weight:900;letter-spacing:-.045em}
+.schedule-date strong{font-size:clamp(3rem,5.2vw,4.9rem);font-weight:900;letter-spacing:-.045em}
+.booking-date span,.schedule-date span{font-size:1.02rem;font-weight:900}
+.estimate-header h3{font-size:clamp(1.55rem,2.75vw,2.15rem);font-weight:900;letter-spacing:0}
+.estimate-header .kicker{font-size:.87rem;font-weight:900}
+.estimate-header p:last-child,.estimate-summary .estimate-note,.estimate-summary .estimate-copy-help{font-size:.94rem;font-weight:700}
+.estimate-summary .estimate-breakdown li{font-size:.94rem}
+.estimate-summary .estimate-total-label{font-size:1.04rem;font-weight:900}
+.estimate-total{font-weight:900;letter-spacing:-.035em}
+.movie h3{font-weight:900;font-size:clamp(1.35rem,2.2vw,1.95rem)}
+.movie p{font-size:1rem;font-weight:700}
+.likes span{font-size:.98rem;font-weight:900}
+@media(max-width:800px){.booking-card h3{font-size:1rem}.booking-date strong{font-size:clamp(2rem,8.5vw,2.95rem)}.booking-date span,.schedule-date span{font-size:.85rem}.schedule-date strong{font-size:clamp(2.75rem,10vw,4.3rem)}.estimate-header h3{font-size:clamp(1.35rem,5.5vw,1.9rem)}.estimate-summary .estimate-breakdown li{font-size:.9rem}}
+@media(max-width:360px){.booking-card h3{font-size:.92rem}.booking-date strong{font-size:1.95rem}.booking-date span{font-size:.76rem}}
 </style>
 </head>
 <body id="home">
