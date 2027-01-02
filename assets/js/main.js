@@ -107,6 +107,7 @@ const estimateIllustrationOptions=[
  {label:'グッズ販売のみの利用料金',rate:0.4}
 ];
 const estimateCurrency = value => '¥'+Number(value).toLocaleString('ja-JP');
+const estimateDate=()=>new Date().toLocaleDateString('ja-JP',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit'});
 function calculateEstimate(planKey, counts, requestedInstallments, illustrationCounts=[]) {
  const plan=estimatePlans[planKey]||estimatePlans.full;
  const lines=[{label:plan.label,price:plan.price,min:plan.min}];
@@ -194,7 +195,7 @@ document.querySelector('#estimate-copy').addEventListener('click',async()=>{
  const lines=['【簡易見積もり】',...result.lines.map(line=>'・'+line.label+'：'+estimateCurrency(line.price)+(line.min?'〜':'')),'概算合計：'+estimateCurrency(result.total)+suffix];
  if(result.installments>1){lines.push('希望お支払い回数：'+result.installments+'回','月々の目安：'+estimateCurrency(result.regular)+suffix);if(result.final!==result.regular)lines.push('最終回：'+estimateCurrency(result.final)+suffix)}else lines.push('希望お支払い回数：1回');
  lines.push(estimatePlans[estimatePlan.value].options?'※一括制作料金は税込・商用利用料込みの最低料金です。':'※表示価格は税込・最低料金です。');
- lines.push('※正式なお見積もりは、制作内容の確認後にご案内します。');
+ lines.push('※作成日：'+estimateDate()+'（当日のみ有効）','※正式なお見積もりは、制作内容の確認後にご案内します。');
  const contents=lines.join('\n');
  try{await navigator.clipboard.writeText(contents);estimateCopyStatus.textContent='見積もり内容をコピーしました。XのDMに貼り付けてご利用ください。'}
  catch{
@@ -225,8 +226,8 @@ function buildEstimateImage(){
  const rowHeights=rows.map(row=>Math.max(60,row.name.length*34+24));
  const notes=[];
  if(result.min)notes.push('※ 「〜」は最低料金で計算しています。');
- notes.push(plan.options?'※ 一括制作料金は税込・商用利用料込みの最低料金です。':'※ 掲載料金をそのまま加算した参考金額です。追加費用や税の扱いは正式なお見積もりでご案内します。');
- notes.push('※ 正式なお見積もりは、制作内容の確認後にご案内します。');
+ notes.push(plan.options?'※ 一括制作料金は税込・商用利用料込みの最低料金です。':'※ 表示価格は税込・最低料金です。');
+ notes.push('※ 作成日：'+estimateDate()+'（当日のみ有効）','※ 正式なお見積もりは、制作内容の確認後にご案内します。');
  const noteLines=notes.flatMap(note=>wrapText(note,W-padding*2,22));
  const paymentHeight=result.installments>1&&result.final!==result.regular?152:116;
  const H=172+rowHeights.reduce((sum,n)=>sum+n,0)+128+paymentHeight+noteLines.length*31+72;
