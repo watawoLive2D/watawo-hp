@@ -179,6 +179,33 @@
 .contact-buttons .btn{min-height:48px;display:inline-flex;align-items:center;justify-content:center;text-align:center;white-space:normal}
 .contact .contact-email{background:#fff;border-color:#fff;color:var(--ink)}
 @media(max-width:800px){.contact-buttons{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}.contact-buttons .btn{width:100%}}
+
+/* トップ：イラスト全面のバナービジュアル */
+.hero-layout.hero-banner{position:relative;display:flex;align-items:center;min-height:clamp(480px,49vw,670px);isolation:isolate;background:var(--pale);overflow:hidden}
+.hero-banner .hero-art{position:absolute;inset:0;display:block;min-height:0;max-height:none;width:100%;height:100%;background:var(--pale);z-index:0}
+.hero-banner .hero-art::before,.hero-banner .hero-art::after{display:none}
+.hero-banner .hero-art img{display:block;position:absolute;inset:0;z-index:0;width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;object-position:center;filter:none}
+.hero-banner::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(255,254,251,.98) 0%,rgba(255,254,251,.93) 22%,rgba(255,254,251,.76) 39%,rgba(255,254,251,.16) 59%,rgba(255,254,251,0) 78%)}
+.hero-banner .hero-copy{position:relative;z-index:2;width:min(58%,650px);padding:clamp(30px,5vw,76px)}
+.hero-banner .hero-copy .kicker{margin-bottom:24px;color:#26384a}
+.hero-banner .hero-copy h1{font-size:clamp(4rem,8vw,8rem);line-height:1;letter-spacing:-.08em}
+.hero-banner .hero-copy .en{margin:12px 0 22px}
+.hero-banner .hero-copy .lead{font-size:clamp(1.4rem,2.8vw,2.25rem);margin-bottom:26px}
+.hero-banner .hero-links{color:var(--ink);font-weight:800;gap:12px 18px;margin-top:23px}
+.hero-banner .hero-links a{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:800px){
+  .hero-layout.hero-banner{align-items:end;min-height:clamp(540px,130vw,670px)}
+  .hero-banner .hero-art img{object-position:50% 32%}
+  .hero-banner::after{background:linear-gradient(0deg,rgba(255,254,251,.98) 0%,rgba(255,254,251,.92) 32%,rgba(255,254,251,.65) 56%,rgba(255,254,251,0) 84%)}
+  .hero-banner .hero-copy{width:100%;padding:22px 20px 25px}
+  .hero-banner .hero-copy .kicker{margin-bottom:10px;font-size:.72rem;letter-spacing:.08em}
+  .hero-banner .hero-copy h1{font-size:clamp(3.4rem,14vw,5.5rem)}
+  .hero-banner .hero-copy .en{font-size:1.05rem;margin:5px 0 12px}
+  .hero-banner .hero-copy .lead{font-size:clamp(1.12rem,5vw,1.8rem);margin-bottom:16px;line-height:1.45}
+  .hero-banner .hero-copy .buttons{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .hero-banner .hero-links{margin-top:16px;gap:8px 14px;font-size:.8rem}
+}
+@media(max-width:360px){.hero-banner .hero-copy{padding-inline:15px}.hero-banner .hero-copy .buttons .btn{font-size:.82rem;padding-inline:5px}}
 </style>
 </head>
 <body id="home">
@@ -190,9 +217,9 @@
 </div></header>
 <main>
 <section class="hero" aria-label="トップ">
-<div class="wrap"><div class="hero-layout">
+<div class="wrap"><div class="hero-layout hero-banner">
 <div class="hero-copy"><p class="kicker">ILLUSTRATOR / LIVE2D CREATOR</p><h1>わたを</h1><p class="en">WATAWO</p><p class="lead">かわいいを、<br>一緒につくりたい。</p><div class="buttons"><a class="btn primary" href="#works">作品を見る</a><a class="btn secondary" href="#commission">ご依頼について</a></div><div class="hero-links"><a href="https://x.com/watawo_2026" target="_blank" rel="noopener noreferrer">X</a><a href="https://www.youtube.com/@watawo-%E3%82%8F%E3%81%9F%E3%82%92" target="_blank" rel="noopener noreferrer">YouTube</a><a href="https://watawo.fanbox.cc/" target="_blank" rel="noopener noreferrer">FANBOX</a><a href="https://tsunagu.cloud/users/formplsu" target="_blank" rel="noopener noreferrer">つなぐ</a><a href="https://nizima.com/Profile/590013" target="_blank" rel="noopener noreferrer">nizima</a></div></div>
-<div class="hero-art"><img src="assets/hero.png" alt="わたをのメインビジュアル" fetchpriority="high"></div>
+<div class="hero-art"><img src="./%E3%82%A4%E3%83%A9%E3%82%B9%E3%83%88%202bbb0261229.png" alt="わたをのメインビジュアル" fetchpriority="high"></div>
 </div><section id="news" class="news" aria-labelledby="news-heading">
 <div class="news-heading"><p class="kicker">NEWS</p><h2 id="news-heading">お知らせ</h2></div>
 <div class="news-main">
