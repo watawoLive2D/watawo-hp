@@ -306,3 +306,88 @@ function renderNews(){
 }
 newsToggle.addEventListener('click',()=>{newsExpanded=!newsExpanded;renderNews()});
 renderNews();
+
+
+/* 紫・黄色・オレンジの星がマウスの軌跡を追いかける */
+(() => {
+ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+ const palette=['#a878fc','#ffdb49','#ff9d44'];
+ let canvas=null,ctx=null,particles=[],last=null,raf=0,colorIndex=0;
+ let width=0,height=0,dpr=1;
+ const MAX_PARTICLES=65, STEP=13;
+ function resize(){
+  if(!canvas)return;
+  width=window.innerWidth;height=window.innerHeight;dpr=Math.min(window.devicePixelRatio||1,2);
+  canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+ }
+ function setup(){
+  if(canvas)return true;
+  canvas=document.createElement('canvas');canvas.className='cursor-star-trail';
+  canvas.setAttribute('aria-hidden','true');
+  ctx=canvas.getContext('2d');
+  if(!ctx){canvas=null;return false}
+  document.body.append(canvas);resize();window.addEventListener('resize',resize,{passive:true});
+  return true;
+ }
+ function spawn(x,y,time){
+  const size=4.5+Math.random()*5;
+  particles.push({x:x+(Math.random()-.5)*8,y:y+(Math.random()-.5)*8,size,
+   birth:time,life:570+Math.random()*290,rotation:Math.random()*Math.PI,
+   spin:(Math.random()-.5)*3.5,vx:(Math.random()-.5)*26,vy:15+Math.random()*28,
+   color:palette[colorIndex++%palette.length],points:Math.random()<.24?4:5});
+  if(particles.length>MAX_PARTICLES)particles.splice(0,particles.length-MAX_PARTICLES);
+ }
+ function drawStar(p,age){
+  const t=age/p.life, elapsed=age/1000;
+  const flicker=.88+.12*Math.sin(elapsed*25+p.rotation);
+  const radius=p.size*(.66+.34*Math.sin(Math.PI*t))*flicker;
+  const alpha=Math.max(0,1-t)*Math.min(1,0.45+t*5);
+  ctx.save();
+  ctx.translate(p.x+p.vx*elapsed,p.y+p.vy*elapsed);
+  ctx.rotate(p.rotation+p.spin*elapsed);
+  ctx.globalAlpha=alpha;
+  ctx.beginPath();
+  for(let i=0;i<p.points*2;i++){
+   const angle=-Math.PI/2+i*Math.PI/p.points;
+   const r=i%2===0?radius:radius*(p.points===4?.30:.43);
+   const x=Math.cos(angle)*r,y=Math.sin(angle)*r;
+   if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+  }
+  ctx.closePath();ctx.fillStyle=p.color;ctx.fill();
+  ctx.strokeStyle='rgba(255,255,255,.93)';ctx.lineWidth=.85;ctx.lineJoin='round';ctx.stroke();
+  ctx.restore();
+ }
+ function frame(now){
+  raf=0;if(!ctx)return;
+  ctx.clearRect(0,0,width,height);
+  particles=particles.filter(p=>now-p.birth<p.life);
+  for(const p of particles)drawStar(p,Math.max(0,now-p.birth));
+  if(particles.length&&!reduced.matches)raf=requestAnimationFrame(frame);
+ }
+ function stop(){
+  last=null;particles=[];
+  if(raf){cancelAnimationFrame(raf);raf=0}
+  if(ctx)ctx.clearRect(0,0,width,height);
+ }
+ window.addEventListener('pointermove',e=>{
+  if(reduced.matches||e.pointerType!=='mouse'||document.hidden)return;
+  if(!setup())return;
+  const now=performance.now(),x=e.clientX,y=e.clientY;
+  if(!last){last={x,y};spawn(x,y,now)}
+  else{
+   const dx=x-last.x,dy=y-last.y,distance=Math.hypot(dx,dy);
+   if(distance<STEP)return;
+   // 長い移動でも星の数を制限し、軽快に追従させる
+   const count=Math.min(5,Math.floor(distance/STEP));
+   for(let i=1;i<=count;i++){const f=i/(count+1);spawn(last.x+dx*f,last.y+dy*f,now)}
+   last={x,y};
+  }
+  if(!raf)raf=requestAnimationFrame(frame);
+ },{passive:true});
+ document.addEventListener('pointerleave',()=>{last=null});
+ window.addEventListener('blur',stop);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+ if(reduced.addEventListener)reduced.addEventListener('change',stop);
+ else if(reduced.addListener)reduced.addListener(stop);
+})();
