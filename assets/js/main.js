@@ -308,7 +308,7 @@ newsToggle.addEventListener('click',()=>{newsExpanded=!newsExpanded;renderNews()
 renderNews();
 
 
-/* 紫・黄色・オレンジの星がマウスの軌跡を追いかける */
+/* 紫・黄色・オレンジのアイスがマウスの軌跡を追いかける */
 (() => {
  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
  const palette=['#a878fc','#ffdb49','#ff9d44'];
@@ -331,38 +331,38 @@ renderNews();
   return true;
  }
  function spawn(x,y,time){
-  const size=4.5+Math.random()*5;
+  const size=6+Math.random()*5;
   particles.push({x:x+(Math.random()-.5)*8,y:y+(Math.random()-.5)*8,size,
    birth:time,life:570+Math.random()*290,rotation:Math.random()*Math.PI,
    spin:(Math.random()-.5)*3.5,vx:(Math.random()-.5)*26,vy:15+Math.random()*28,
    color:palette[colorIndex++%palette.length],points:Math.random()<.24?4:5});
   if(particles.length>MAX_PARTICLES)particles.splice(0,particles.length-MAX_PARTICLES);
  }
- function drawStar(p,age){
+ function drawIceCream(p,age){
   const t=age/p.life, elapsed=age/1000;
   const flicker=.88+.12*Math.sin(elapsed*25+p.rotation);
-  const radius=p.size*(.66+.34*Math.sin(Math.PI*t))*flicker;
+  const radius=p.size*(.72+.28*Math.sin(Math.PI*t))*flicker;
   const alpha=Math.max(0,1-t)*Math.min(1,0.45+t*5);
   ctx.save();
   ctx.translate(p.x+p.vx*elapsed,p.y+p.vy*elapsed);
-  ctx.rotate(p.rotation+p.spin*elapsed);
-  ctx.globalAlpha=alpha;
-  ctx.beginPath();
-  for(let i=0;i<p.points*2;i++){
-   const angle=-Math.PI/2+i*Math.PI/p.points;
-   const r=i%2===0?radius:radius*(p.points===4?.30:.43);
-   const x=Math.cos(angle)*r,y=Math.sin(angle)*r;
-   if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
-  }
-  ctx.closePath();ctx.fillStyle=p.color;ctx.fill();
-  ctx.strokeStyle='rgba(255,255,255,.93)';ctx.lineWidth=.85;ctx.lineJoin='round';ctx.stroke();
+  ctx.rotate(Math.sin(p.rotation+elapsed*2)*.31);
+  ctx.globalAlpha=alpha;ctx.lineWidth=.85;ctx.lineJoin='round';ctx.strokeStyle='rgba(255,255,255,.95)';
+  // ワッフルコーン
+  ctx.beginPath();ctx.moveTo(-radius*.63,-radius*.05);ctx.lineTo(radius*.63,-radius*.05);ctx.lineTo(0,radius*1.25);ctx.closePath();
+  ctx.fillStyle='#dca35e';ctx.fill();ctx.stroke();
+  ctx.beginPath();ctx.moveTo(-radius*.33,radius*.23);ctx.lineTo(radius*.17,radius*.77);ctx.moveTo(radius*.31,radius*.24);ctx.lineTo(-radius*.16,radius*.76);
+  ctx.lineWidth=.65;ctx.strokeStyle='#b4783c';ctx.stroke();
+  // 丸いアイスのスクープ
+  ctx.beginPath();ctx.arc(0,-radius*.43,radius*.72,Math.PI,Math.PI*2);ctx.bezierCurveTo(radius*.86,radius*.02,radius*.53,radius*.24,radius*.33,radius*.05);ctx.bezierCurveTo(radius*.17,radius*.29,-radius*.17,radius*.29,-radius*.33,radius*.05);ctx.bezierCurveTo(-radius*.53,radius*.24,-radius*.86,radius*.02,-radius*.72,-radius*.43);ctx.closePath();
+  ctx.fillStyle=p.color;ctx.fill();ctx.lineWidth=.85;ctx.strokeStyle='rgba(255,255,255,.95)';ctx.stroke();
+  ctx.beginPath();ctx.arc(-radius*.25,-radius*.68,radius*.11,0,Math.PI*2);ctx.fillStyle='rgba(255,255,255,.75)';ctx.fill();
   ctx.restore();
  }
  function frame(now){
   raf=0;if(!ctx)return;
   ctx.clearRect(0,0,width,height);
   particles=particles.filter(p=>now-p.birth<p.life);
-  for(const p of particles)drawStar(p,Math.max(0,now-p.birth));
+  for(const p of particles)drawIceCream(p,Math.max(0,now-p.birth));
   if(particles.length&&!reduced.matches)raf=requestAnimationFrame(frame);
  }
  function stop(){
