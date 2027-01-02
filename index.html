@@ -207,9 +207,8 @@
 }
 @media(max-width:360px){.hero-banner .hero-copy{padding-inline:15px}.hero-banner .hero-copy .buttons .btn{font-size:.82rem;padding-inline:5px}}
 
-/* 青と水色の縦ストライプ背景、本文は白い面に配置 */
-:root{--stripe-blue:#6b9cf6;--stripe-light:#a9dcf4;--stripe-width:42px}
-body{background:repeating-linear-gradient(90deg,var(--stripe-blue) 0,var(--stripe-blue) var(--stripe-width),var(--stripe-light) var(--stripe-width),var(--stripe-light) calc(var(--stripe-width) * 2))}
+/* ブルーの単色背景、本文は白い面に配置 */
+body{background:#6999f6}
 main>section:not(.hero){padding:14px 0;background:transparent;border:0}
 main>section:not(.hero)>.wrap{background:#fff;border:1px solid rgba(38,56,74,.13);border-radius:14px;padding:clamp(24px,4vw,55px)}
 .hero .news{background:#fff;border:1px solid rgba(38,56,74,.13);border-radius:12px;padding:22px clamp(18px,3vw,34px);margin:16px 0 0}
@@ -220,7 +219,6 @@ main>section.contact{color:var(--ink);padding-bottom:26px}
 .contact .kicker{color:var(--muted)!important}
 .contact .contact-email{border-color:var(--ink);background:#fff;color:var(--ink)}
 @media(max-width:800px){
-  :root{--stripe-width:26px}
   main>section:not(.hero){padding:8px 0}
   main>section:not(.hero)>.wrap{width:calc(100% - 24px);padding:20px 14px;border-radius:10px}
   .hero .wrap{width:calc(100% - 24px)}
