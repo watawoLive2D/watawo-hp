@@ -202,7 +202,7 @@
 /* ブルーの単色背景、本文は白い面に配置 */
 body{background:#6999f6}
 main>section:not(.hero){padding:14px 0;background:transparent;border:0}
-main>section:not(.hero)>.wrap{background:#fff;border:1px solid rgba(38,56,74,.13);border-radius:14px;padding:clamp(24px,4vw,55px)}
+main>section:not(.hero)>.wrap{width:min(1320px,calc(100% - 64px));background:#fff;border:1px solid rgba(38,56,74,.13);border-radius:14px;padding:clamp(24px,4vw,55px)}
 .hero .news{background:#fff;border:1px solid rgba(38,56,74,.13);border-radius:12px;padding:22px clamp(18px,3vw,34px);margin:16px 0 0}
 .hero .booking-summary{background:#fff;border:1px solid rgba(38,56,74,.13);border-radius:12px;padding:22px clamp(18px,3vw,34px);margin:14px 0}
 main>section.contact{color:var(--ink);padding-bottom:26px}
