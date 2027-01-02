@@ -167,6 +167,19 @@
 .package-options .option-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:baseline}
 .package-options .option-row span{min-width:0;overflow-wrap:anywhere}
 .package-options .option-row strong{font-size:.86rem;text-align:right;white-space:nowrap}
+
+/* ご依頼前の重要事項 */
+.terms{background:var(--paper);border-top:1px solid var(--line)}
+.terms-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
+.terms-card{background:#fff;border:1px solid var(--line);border-top:3px solid #233d69;border-radius:9px;padding:24px;min-width:0}
+.terms-card h3{font-size:1.1rem;margin-bottom:14px;line-height:1.45;color:#233d69}
+.terms-card p,.terms-card li{font-size:.94rem;line-height:1.8;overflow-wrap:anywhere}
+.terms-card ul{padding-left:1.2em;margin:0}
+.terms-card p{margin:0 0 12px}
+.terms-card li+li{margin-top:9px}
+.terms-note{font-size:.86rem;color:var(--muted);margin-top:18px;line-height:1.8}
+@media(max-width:950px){.terms-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:800px){.terms-card{padding:18px}.terms-card p,.terms-card li{font-size:.92rem}}
 </style>
 </head>
 <body id="home">
@@ -279,6 +292,12 @@
 <section id="about"><div class="wrap"><div class="section-head"><div><p class="kicker">プロフィール</p><h2>ABOUT</h2></div></div><div class="about-layout"><div class="about-art"><img src="assets/わたを.png" alt="わたをのLive2Dモデル" loading="lazy"></div><div class="about-copy"><p class="kicker">WATAWO / ILLUSTRATOR & LIVE2D CREATOR</p><h3>丁寧に、かわいく、楽しく。</h3><p>フリーランスのイラストレーター・Live2Dクリエイターとして活動しています。</p><p>キャラクターの魅力や個性を大切に、イラストから動きまで丁寧に形にしています。</p><p>2027年は、前に近づいてくる動きや口の動きのきれいさにこだわって制作していきたいです。</p><div class="likes" aria-label="すきなもの"><span>すきなものは 猫！猫！猫！</span></div></div></div></div></section>
 <section class="contact" id="contact"><div class="wrap contact-layout"><div><p class="kicker" style="color:#b4d7e0">お問い合わせ</p><h2>CONTACT</h2><h3>ご依頼・ご相談はこちら</h3></div><div><p>初めてのご依頼でも、ヒアリングから丁寧に対応します。ご予算や制作の流れなど、気になることはお気軽にご連絡ください。</p><a class="btn" href="https://x.com/watawo_2026" target="_blank" rel="noopener noreferrer">XのDMでお問い合わせ</a><div class="hero-links"><a href="https://www.youtube.com/@watawo-%E3%82%8F%E3%81%9F%E3%82%92" target="_blank" rel="noopener noreferrer">YouTube</a><a href="https://watawo.fanbox.cc/" target="_blank" rel="noopener noreferrer">FANBOX</a><a href="https://tsunagu.cloud/users/formplsu" target="_blank" rel="noopener noreferrer">つなぐ</a><a href="https://nizima.com/Profile/590013" target="_blank" rel="noopener noreferrer">nizima</a></div></div></div></section>
 </main>
+<section class="terms" id="terms" aria-labelledby="terms-heading"><div class="wrap"><div class="section-head"><div><p class="kicker">ご依頼前に必ずご確認ください</p><h2 id="terms-heading">TERMS</h2></div><p>ご依頼に関する重要事項</p></div>
+<div class="terms-grid">
+<article class="terms-card"><h3>お支払いについて</h3><ul><li>分割払いによる利息や特別な手数料はかかりません。</li><li>事前に合意したお支払い期日をお守りください。</li><li>納品は、制作料金の全額のお支払い確認後となります。</li></ul></article>
+<article class="terms-card"><h3>キャンセル・お支払いの遅延</h3><ul><li>分割払い期間中を含め、お客様都合によるキャンセルの場合、お支払い済みの料金は原則として返金いたしません。</li><li>事前のご連絡なくお支払い期日を過ぎ、こちらからご連絡してもお支払いが確認できない場合は、制作を停止することがあります。状況によっては契約を解除する場合がございます。</li><li>この場合も、お支払い済みの料金は原則として返金いたしません。ただし、個別の契約内容・制作状況に応じた精算や、法令上必要な返金については、その定めに従います。</li></ul></article>
+<article class="terms-card"><h3>AI利用の禁止</h3><p>当方が制作したイラスト・Live2Dモデル・関連データについて、個人利用・商用利用を問わず、次の行為を禁止します。</p><ul><li>AIサービスへの読み込み・入力、AI学習への利用（LoRA等を含む）</li><li>当方のイラストやモデルを読み込ませ、別のイラスト等を生成する行為</li><li>ご自身で生成したAIグラフィック・背景・サムネイル等に、当方の制作物を重ね合わせたり、合成したりして使用する行為</li><li>第三者に上記の行為を依頼すること</li></ul></article>
+</div><p class="terms-note">上記は重要事項の抜粋です。正式な取引条件は、ご依頼時に双方で合意した契約内容をご確認ください。</p></div></section>
 <footer class="footer"><div class="wrap"><span>© WATAWO</span><a href="#home">ページトップへ</a></div></footer>
 <dialog class="lightbox" id="lightbox" aria-label="作品拡大表示"><button class="close" aria-label="閉じる">閉じる ×</button><img alt=""><p></p></dialog>
 <script>
