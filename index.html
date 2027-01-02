@@ -335,7 +335,7 @@ main>section.contact{color:var(--ink);padding-bottom:26px}
       <ul class="estimate-breakdown" id="estimate-breakdown"></ul>
       <div class="estimate-split" id="estimate-split" hidden></div>
       <p class="estimate-note" id="estimate-price-note">一括制作料金は税込・商用利用料込みです。表示金額は概算のため、正式なお見積もりはご相談後にご案内します。</p>
-      <div class="estimate-actions"><button type="button" class="btn secondary" id="estimate-copy">見積もり内容をコピー</button><a class="btn primary" href="#contact">この内容でご相談</a></div>
+      <div class="estimate-actions"><button type="button" class="btn secondary" id="estimate-copy">見積もり内容をコピー</button><button type="button" class="btn secondary" id="estimate-save-png">PNGで画像保存</button><a class="btn primary" href="#contact">この内容でご相談</a></div>
       <p class="estimate-note">コピーした見積もり内容は、XのDMに貼り付けてご相談いただけます。</p>
       <p class="estimate-copy-help" id="estimate-copy-status" role="status"></p>
     </aside>
@@ -561,6 +561,91 @@ document.querySelector('#estimate-copy').addEventListener('click',async()=>{
   const area=document.createElement('textarea');area.value=contents;area.setAttribute('aria-label','見積もり内容');area.readOnly=true;area.style.cssText='display:block;width:100%;min-height:160px;margin-top:8px;font:inherit;font-size:.85rem';estimateCopyStatus.replaceChildren(document.createTextNode('下の見積もり内容を選択してコピーしてください。'),area);area.focus();area.select();
  }
 });
+
+/* 選択した概算見積もり結果を、共有しやすいPNG画像として書き出す */
+let estimateImageURL=null;
+function buildEstimateImage(){
+ const result=estimateState(), plan=estimatePlans[estimatePlan.value];
+ const suffix=result.min?'〜':'', W=880, padding=42;
+ const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
+ if(!ctx)throw new Error('Canvas is unavailable');
+ const fontFamily='Arial, "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif';
+ const font=(size,weight=400)=>weight+' '+size+'px '+fontFamily;
+ function wrapText(value,maxWidth,size,weight=400){
+  ctx.font=font(size,weight);
+  const lines=[]; let current='';
+  for(const char of Array.from(String(value))){
+   if(current && ctx.measureText(current+char).width>maxWidth){lines.push(current);current=char}
+   else current+=char;
+  }
+  if(current)lines.push(current);
+  return lines.length?lines:[''];
+ }
+ const rows=result.lines.map(line=>({name:wrapText(line.label,488,25,700),amount:estimateCurrency(line.price)+(line.min?'〜':'')}));
+ const rowHeights=rows.map(row=>Math.max(60,row.name.length*34+24));
+ const notes=[];
+ if(result.min)notes.push('※ 「〜」は最低料金で計算しています。');
+ notes.push(plan.options?'※ 一括制作料金は税込・商用利用料込みです。':'※ 掲載料金をそのまま加算した参考金額です。追加費用や税の扱いは正式なお見積もりでご案内します。');
+ notes.push('※ 正式なお見積もりは、制作内容の確認後にご案内します。');
+ const noteLines=notes.flatMap(note=>wrapText(note,W-padding*2,22));
+ const paymentHeight=result.installments>1&&result.final!==result.regular?152:116;
+ const H=172+rowHeights.reduce((sum,n)=>sum+n,0)+128+paymentHeight+noteLines.length*31+72;
+ const scale=2;
+ canvas.width=W*scale; canvas.height=H*scale;
+ ctx.scale(scale,scale);
+ const ink='#26384a',muted='#536776',line='#e7d6de',pink='#ee9fb1',blue='#6999f6';
+ function text(str,x,y,size=25,weight=400,color=ink,align='left'){
+  ctx.font=font(size,weight);ctx.textBaseline='top';ctx.textAlign=align;ctx.fillStyle=color;ctx.fillText(str,x,y);
+ }
+ function rule(y){ctx.strokeStyle=line;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(padding,y);ctx.lineTo(W-padding,y);ctx.stroke()}
+ ctx.fillStyle='#ffffff';ctx.fillRect(0,0,W,H);
+ ctx.fillStyle=blue;ctx.fillRect(0,0,W,12);
+ ctx.fillStyle=pink;ctx.fillRect(0,12,W,9);
+ text('WATAWO',padding,48,24,800,muted);
+ text('簡易見積もり',padding,84,43,800,ink);
+ let y=156;
+ rule(y);y+=16;
+ rows.forEach((row,i)=>{
+  row.name.forEach((part,j)=>text(part,padding,y+11+j*34,25,700));
+  text(row.amount,W-padding,y+11,25,800,ink,'right');
+  y+=rowHeights[i];rule(y);
+ });
+ ctx.fillStyle='#fce5eb';ctx.fillRect(padding,y+14,W-padding*2,100);
+ text('概算合計',padding+22,y+29,24,800);
+ text(estimateCurrency(result.total)+suffix,W-padding-22,y+44,48,800,ink,'right');
+ y+=128;
+ text('お支払い回数：'+result.installments+'回',padding,y+10,25,800);
+ if(result.installments>1){
+  text('月々の目安：'+estimateCurrency(result.regular)+suffix,padding,y+48,31,800);
+  if(result.final!==result.regular)text('最終回：'+estimateCurrency(result.final)+suffix+'（端数調整）',padding,y+91,23,600,muted);
+ }
+ y+=paymentHeight;
+ noteLines.forEach((note,i)=>text(note,padding,y+i*31,22,400,muted));
+ text('watawo-hp.pages.dev',padding,H-37,18,600,muted);
+ return canvas;
+}
+document.querySelector('#estimate-save-png').addEventListener('click',async()=>{
+ const button=document.querySelector('#estimate-save-png');
+ button.disabled=true;
+ try{
+  if(document.fonts?.ready)await document.fonts.ready;
+  const canvas=buildEstimateImage();
+  const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
+  if(!blob)throw new Error('PNG export failed');
+  if(estimateImageURL)URL.revokeObjectURL(estimateImageURL);
+  estimateImageURL=URL.createObjectURL(blob);
+  const filename='WATAWO_簡易見積もり.png';
+  const a=document.createElement('a');
+  a.href=estimateImageURL;a.download=filename;a.target='_blank';a.rel='noopener';
+  a.style.textDecoration='underline';a.textContent='PNG画像を開く・保存する';
+  estimateCopyStatus.replaceChildren(document.createTextNode('PNG画像を作成しました。自動で保存されない場合は、'),a);
+  // ダウンロードを開始する。対応しない端末では上記リンクから画像を開ける。
+  a.click();
+ }catch(error){
+  estimateCopyStatus.textContent='PNG画像を作成できませんでした。見積もり内容のコピー機能をご利用ください。';
+ }finally{button.disabled=false}
+});
+
 renderEstimate();
 
 
