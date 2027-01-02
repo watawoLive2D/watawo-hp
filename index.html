@@ -188,8 +188,8 @@
 .hero-banner::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(to left,rgba(255,254,251,.98) 0%,rgba(255,254,251,.93) 22%,rgba(255,254,251,.76) 39%,rgba(255,254,251,.16) 59%,rgba(255,254,251,0) 78%)}
 .hero-banner .hero-copy{position:relative;z-index:2;width:min(58%,650px);padding:clamp(30px,5vw,76px);text-align:right;align-items:flex-end}
 .hero-banner .hero-copy .kicker{margin-bottom:24px;color:#26384a}
-.hero-banner .hero-copy h1{font-size:clamp(4rem,8vw,8rem);line-height:1;letter-spacing:-.08em}
-.hero-banner .hero-copy .en{margin:12px 0 22px}
+.hero-banner .hero-copy h1{font-size:clamp(3.5rem,6.8vw,6.75rem);line-height:1;letter-spacing:-.08em}
+.hero-banner .hero-copy .en{font-size:clamp(1.05rem,1.7vw,1.5rem);margin:10px 0 22px}
 .hero-banner .hero-copy .lead{font-size:clamp(1.4rem,2.8vw,2.25rem);margin-bottom:26px}
 .hero-banner .hero-copy .buttons{justify-content:flex-end}.hero-banner .hero-links{color:var(--ink);font-weight:800;gap:12px 18px;margin-top:23px;justify-content:flex-end}
 .hero-banner .hero-links a{text-decoration:underline;text-underline-offset:4px}
@@ -199,8 +199,8 @@
   .hero-banner::after{background:linear-gradient(0deg,rgba(255,254,251,.98) 0%,rgba(255,254,251,.92) 32%,rgba(255,254,251,.65) 56%,rgba(255,254,251,0) 84%)}
   .hero-banner .hero-copy{width:100%;padding:22px 20px 25px}
   .hero-banner .hero-copy .kicker{margin-bottom:10px;font-size:.72rem;letter-spacing:.08em}
-  .hero-banner .hero-copy h1{font-size:clamp(3.4rem,14vw,5.5rem)}
-  .hero-banner .hero-copy .en{font-size:1.05rem;margin:5px 0 12px}
+  .hero-banner .hero-copy h1{font-size:clamp(3rem,11.8vw,4.7rem)}
+  .hero-banner .hero-copy .en{font-size:.95rem;margin:5px 0 12px}
   .hero-banner .hero-copy .lead{font-size:clamp(1.12rem,5vw,1.8rem);margin-bottom:16px;line-height:1.45}
   .hero-banner .hero-copy .buttons{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%}
   .hero-banner .hero-links{margin-top:16px;gap:8px 14px;font-size:.8rem}
@@ -229,6 +229,8 @@ main>section.contact{color:var(--ink);padding-bottom:26px}
 .booking-card{background:#f8dbe6;border-color:#eab6ca}
 .schedule-plan{background:#fff8fa;border-top-color:#e8a9bf}
 .schedule-date{background:#f8dbe6;border:1px solid #edbecf;border-radius:7px;padding:8px 12px;max-width:100%}
+.hero-banner .hero-more{text-transform:none;min-width:82px;background:#fff;color:var(--ink)}
+@media(max-width:800px){.hero-banner .hero-more{grid-column:1/-1;justify-self:end;min-width:96px}}
 </style>
 </head>
 <body id="home">
@@ -241,7 +243,7 @@ main>section.contact{color:var(--ink);padding-bottom:26px}
 <main>
 <section class="hero" aria-label="トップ">
 <div class="wrap"><div class="hero-layout hero-banner">
-<div class="hero-copy"><p class="kicker">ILLUSTRATOR / LIVE2D CREATOR</p><h1>わたを</h1><p class="en">WATAWO</p><p class="lead">かわいいを、<br>一緒につくりたい。</p><div class="buttons"><a class="btn primary" href="#works">作品を見る</a><a class="btn secondary" href="#commission">ご依頼について</a></div><div class="hero-links"><a href="https://x.com/watawo_2026" target="_blank" rel="noopener noreferrer">X</a><a href="https://www.youtube.com/@watawo-%E3%82%8F%E3%81%9F%E3%82%92" target="_blank" rel="noopener noreferrer">YouTube</a><a href="https://watawo.fanbox.cc/" target="_blank" rel="noopener noreferrer">FANBOX</a><a href="https://tsunagu.cloud/users/formplsu" target="_blank" rel="noopener noreferrer">つなぐ</a><a href="https://nizima.com/Profile/590013" target="_blank" rel="noopener noreferrer">nizima</a></div></div>
+<div class="hero-copy"><p class="kicker">ILLUSTRATOR / LIVE2D CREATOR</p><h1>わたを</h1><p class="en">WATAWO</p><p class="lead">かわいいを、<br>一緒につくりたい。</p><div class="buttons"><a class="btn primary" href="#works">作品を見る</a><a class="btn secondary" href="#commission">ご依頼について</a><a class="btn secondary hero-more" href="more.html" target="_blank" rel="noopener noreferrer">more</a></div><div class="hero-links"><a href="https://x.com/watawo_2026" target="_blank" rel="noopener noreferrer">X</a><a href="https://www.youtube.com/@watawo-%E3%82%8F%E3%81%9F%E3%82%92" target="_blank" rel="noopener noreferrer">YouTube</a><a href="https://watawo.fanbox.cc/" target="_blank" rel="noopener noreferrer">FANBOX</a><a href="https://tsunagu.cloud/users/formplsu" target="_blank" rel="noopener noreferrer">つなぐ</a><a href="https://nizima.com/Profile/590013" target="_blank" rel="noopener noreferrer">nizima</a></div></div>
 <div class="hero-art"><img src="./%E3%82%A4%E3%83%A9%E3%82%B9%E3%83%88%202bbb0261229.png" alt="わたをのメインビジュアル" fetchpriority="high"></div>
 </div><section id="news" class="news" aria-labelledby="news-heading">
 <div class="news-heading"><p class="kicker">NEWS</p><h2 id="news-heading">お知らせ</h2></div>
