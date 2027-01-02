@@ -11,10 +11,10 @@ dialog.querySelector('.close').addEventListener('click',()=>dialog.close());dial
 
 // 料金表と同じ掲載金額を使用する。〜は最低料金として表示。
 const estimatePlans = {
- full:{label:'全身 Live2Dモデル一括制作',price:230000,options:true,installments:true,min:false},
- half:{label:'上半身 Live2Dモデル一括制作',price:190000,options:true,installments:true,min:false},
- 'illust-simple':{label:'全身イラスト（おまかせ・リテイクなし）',price:15000,options:false,illustration:true,installments:false,min:false},
- 'illust-revise':{label:'全身イラスト（リテイクあり）',price:20000,options:false,illustration:true,installments:false,min:false}
+ full:{label:'全身 Live2Dモデル一括制作',price:230000,options:true,installments:true,min:true},
+ half:{label:'上半身 Live2Dモデル一括制作',price:190000,options:true,installments:true,min:true},
+ 'illust-simple':{label:'全身イラスト（おまかせ・リテイクなし）',price:15000,options:false,illustration:true,installments:false,min:true},
+ 'illust-revise':{label:'全身イラスト（リテイクあり）',price:20000,options:false,illustration:true,installments:false,min:true}
 };
 const estimateOptions=[
   {
@@ -158,12 +158,12 @@ if(mobilePlanMedia.addEventListener)mobilePlanMedia.addEventListener('change',up
 else mobilePlanMedia.addListener(updatePlanLabels);
 function renderEstimate(){
  const plan=estimatePlans[estimatePlan.value],result=estimateState();
- document.querySelector('#estimate-mobile-plan').textContent=estimateCurrency(plan.price)+(plan.options?'（税込・商用利用込）':estimatePlan.value==='illust-simple'?'（リテイクなし）':'（リテイクあり）');
+ document.querySelector('#estimate-mobile-plan').textContent=estimateCurrency(plan.price)+(plan.min?'〜':'')+(plan.options?'（税込・商用利用込）':estimatePlan.value==='illust-simple'?'（リテイクなし）':'（リテイクあり）');
  estimateOptionField.hidden=!plan.options;estimateOptionField.disabled=!plan.options;
  estimateIllustrationField.hidden=!plan.illustration;estimateIllustrationField.disabled=!plan.illustration;
  estimatePaymentField.hidden=!plan.installments;estimatePaymentField.disabled=!plan.installments;
  document.querySelector('#estimate-other-note').hidden=plan.options;
- document.querySelector('#estimate-price-note').textContent=plan.options?'一括制作料金は税込・商用利用料込みです。表示金額は概算のため、正式なお見積もりはご相談後にご案内します。':'掲載料金をそのまま加算した参考金額です。追加費用や税の扱いは正式なお見積もりでご案内します。';
+ document.querySelector('#estimate-price-note').textContent=plan.options?'一括制作料金は税込・商用利用料込みの最低料金です。表示金額は概算のため、正式なお見積もりはご相談後にご案内します。':'掲載料金は税込・最低料金です。内容や用途に応じた正式なお見積もりはご相談後にご案内します。';
  estimateTotal.textContent=estimateCurrency(result.total)+(result.min?'〜':'');
  document.querySelector('#estimate-min-note').hidden=!result.min;
  estimateBreakdown.replaceChildren(...result.lines.map(line=>{
@@ -193,7 +193,7 @@ document.querySelector('#estimate-copy').addEventListener('click',async()=>{
  const result=estimateState(),suffix=result.min?'〜':'';
  const lines=['【簡易見積もり】',...result.lines.map(line=>'・'+line.label+'：'+estimateCurrency(line.price)+(line.min?'〜':'')),'概算合計：'+estimateCurrency(result.total)+suffix];
  if(result.installments>1){lines.push('希望お支払い回数：'+result.installments+'回','月々の目安：'+estimateCurrency(result.regular)+suffix);if(result.final!==result.regular)lines.push('最終回：'+estimateCurrency(result.final)+suffix)}else lines.push('希望お支払い回数：1回');
- if(estimatePlans[estimatePlan.value].options)lines.push('※一括制作料金は税込・商用利用料込みです。');
+ lines.push(estimatePlans[estimatePlan.value].options?'※一括制作料金は税込・商用利用料込みの最低料金です。':'※表示価格は税込・最低料金です。');
  lines.push('※正式なお見積もりは、制作内容の確認後にご案内します。');
  const contents=lines.join('\n');
  try{await navigator.clipboard.writeText(contents);estimateCopyStatus.textContent='見積もり内容をコピーしました。XのDMに貼り付けてご利用ください。'}
@@ -225,7 +225,7 @@ function buildEstimateImage(){
  const rowHeights=rows.map(row=>Math.max(60,row.name.length*34+24));
  const notes=[];
  if(result.min)notes.push('※ 「〜」は最低料金で計算しています。');
- notes.push(plan.options?'※ 一括制作料金は税込・商用利用料込みです。':'※ 掲載料金をそのまま加算した参考金額です。追加費用や税の扱いは正式なお見積もりでご案内します。');
+ notes.push(plan.options?'※ 一括制作料金は税込・商用利用料込みの最低料金です。':'※ 掲載料金をそのまま加算した参考金額です。追加費用や税の扱いは正式なお見積もりでご案内します。');
  notes.push('※ 正式なお見積もりは、制作内容の確認後にご案内します。');
  const noteLines=notes.flatMap(note=>wrapText(note,W-padding*2,22));
  const paymentHeight=result.installments>1&&result.final!==result.regular?152:116;
