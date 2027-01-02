@@ -15,3 +15,7 @@ h1{margin:0;font-weight:900;font-size:clamp(2.5rem,6vw,4rem);letter-spacing:-.05
 .collage img{display:block;max-width:100%;height:auto}
 footer{padding:20px 0;background:#182936;color:#d6e1e5;font-size:.81rem}
 @media(max-width:800px){.wrap{width:calc(100% - 24px)}.header{min-height:64px}main{padding:12px 0}.collage-page{padding:18px;min-height:350px}.collage{min-height:240px}}
+
+/* コラージュをページいっぱいに、切り抜かず表示 */
+.collage-main{padding:0;width:100%;display:block}
+.collage-image{display:block;width:100%;height:auto;max-width:none}
