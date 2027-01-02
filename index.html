@@ -181,17 +181,17 @@
 @media(max-width:800px){.contact-buttons{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}.contact-buttons .btn{width:100%}}
 
 /* トップ：イラスト全面のバナービジュアル */
-.hero-layout.hero-banner{position:relative;display:flex;align-items:center;min-height:clamp(480px,49vw,670px);isolation:isolate;background:var(--pale);overflow:hidden}
+.hero-layout.hero-banner{position:relative;display:flex;align-items:center;justify-content:flex-end;min-height:clamp(480px,49vw,670px);isolation:isolate;background:var(--pale);overflow:hidden}
 .hero-banner .hero-art{position:absolute;inset:0;display:block;min-height:0;max-height:none;width:100%;height:100%;background:var(--pale);z-index:0}
 .hero-banner .hero-art::before,.hero-banner .hero-art::after{display:none}
 .hero-banner .hero-art img{display:block;position:absolute;inset:0;z-index:0;width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;object-position:center;filter:none}
-.hero-banner::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(255,254,251,.98) 0%,rgba(255,254,251,.93) 22%,rgba(255,254,251,.76) 39%,rgba(255,254,251,.16) 59%,rgba(255,254,251,0) 78%)}
-.hero-banner .hero-copy{position:relative;z-index:2;width:min(58%,650px);padding:clamp(30px,5vw,76px)}
+.hero-banner::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(to left,rgba(255,254,251,.98) 0%,rgba(255,254,251,.93) 22%,rgba(255,254,251,.76) 39%,rgba(255,254,251,.16) 59%,rgba(255,254,251,0) 78%)}
+.hero-banner .hero-copy{position:relative;z-index:2;width:min(58%,650px);padding:clamp(30px,5vw,76px);text-align:right;align-items:flex-end}
 .hero-banner .hero-copy .kicker{margin-bottom:24px;color:#26384a}
 .hero-banner .hero-copy h1{font-size:clamp(4rem,8vw,8rem);line-height:1;letter-spacing:-.08em}
 .hero-banner .hero-copy .en{margin:12px 0 22px}
 .hero-banner .hero-copy .lead{font-size:clamp(1.4rem,2.8vw,2.25rem);margin-bottom:26px}
-.hero-banner .hero-links{color:var(--ink);font-weight:800;gap:12px 18px;margin-top:23px}
+.hero-banner .hero-copy .buttons{justify-content:flex-end}.hero-banner .hero-links{color:var(--ink);font-weight:800;gap:12px 18px;margin-top:23px;justify-content:flex-end}
 .hero-banner .hero-links a{text-decoration:underline;text-underline-offset:4px}
 @media(max-width:800px){
   .hero-layout.hero-banner{align-items:end;min-height:clamp(540px,130vw,670px)}
@@ -202,7 +202,7 @@
   .hero-banner .hero-copy h1{font-size:clamp(3.4rem,14vw,5.5rem)}
   .hero-banner .hero-copy .en{font-size:1.05rem;margin:5px 0 12px}
   .hero-banner .hero-copy .lead{font-size:clamp(1.12rem,5vw,1.8rem);margin-bottom:16px;line-height:1.45}
-  .hero-banner .hero-copy .buttons{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .hero-banner .hero-copy .buttons{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%}
   .hero-banner .hero-links{margin-top:16px;gap:8px 14px;font-size:.8rem}
 }
 @media(max-width:360px){.hero-banner .hero-copy{padding-inline:15px}.hero-banner .hero-copy .buttons .btn{font-size:.82rem;padding-inline:5px}}
